@@ -212,12 +212,10 @@ export default function LeadForm({
         }
       }
 
-      // Redirect to /thank-you for GA4/conversion tracking
+      // Redirect to /thank-you for GA4/conversion tracking (no PII in URL)
       const queryParams = new URLSearchParams({
         name: formData.name.trim(),
         service: source || "Website Consultation & Quote",
-        mobile: formData.mobile.trim(),
-        email: formData.email.trim(),
       }).toString();
       router.push(`/thank-you?${queryParams}`);
     } catch (err) {

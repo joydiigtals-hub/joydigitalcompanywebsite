@@ -214,9 +214,7 @@ export default function ModernHeroSection({
 
       const queryParams = new URLSearchParams({
         name: formData.name.trim(),
-        service: "Free Website Consultation & Audit",
-        mobile: formData.mobile.trim(),
-        email: formData.email.trim(),
+        service: "Website Quote & Demo",
       }).toString();
 
       router.push(`/thank-you?${queryParams}`);

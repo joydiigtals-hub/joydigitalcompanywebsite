@@ -579,7 +579,7 @@ export default function ChatbotWidget() {
   };
 
   // Exclude rendering on admin pages or before initial delay
-  if (pathname?.startsWith("/admin") || !shouldRender) {
+  if (pathname?.startsWith("/admin") || pathname?.startsWith("/thank-you") || !shouldRender) {
     return null;
   }
 
