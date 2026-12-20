@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react", "date-fns", "framer-motion", "marked"],
   },
   images: {
+    unoptimized: true,
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 31536000,
     dangerouslyAllowSVG: true,
@@ -200,6 +201,15 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/_next/static/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
         source: "/assets/:path*",
         headers: [
           {
@@ -209,7 +219,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/:all*(svg|jpg|png|webp|avif|woff2)",
+        source: "/:all*(svg|jpg|jpeg|png|webp|avif|woff2|ico)",
         headers: [
           {
             key: "Cache-Control",

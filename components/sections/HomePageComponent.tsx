@@ -13,7 +13,7 @@ import ModernHeroSection from "@/components/sections/ModernHeroSection";
 import ServicesMarquee from "@/components/ui/ServicesMarquee";
 import IndustrySpecializationSection from "@/components/sections/IndustrySpecializationSection";
 import { COUNTRY_LANDING_DATA } from "@/data/countryLandingData";
-import type { BlogPost } from "@/lib/blog";
+import type { BlogPostSummary } from "@/lib/blog";
 import { SHOW_CASE_STUDY_METRICS } from "@/config/flags";
 
 const DigitalNetworkBackground = dynamic(() => import("@/components/ui/DigitalNetworkBackground"));
@@ -62,24 +62,8 @@ export const HOME_FAQS = [
     answer: "Yes. We build responsive e-commerce storefronts using Next.js. We integrate checkout funnels, secure payment links, catalog displays, and order management."
   },
   {
-    question: "How do I choose the right custom website development company for my business?",
-    answer: "When selecting a custom website development company, look for an agency that delivers custom, high-speed, and search-optimized Next.js/React solutions rather than rigid off-the-shelf templates. At Joy Digital, we act as your dedicated web engineering team, building bespoke web platforms engineered for fast load speeds, mobile responsiveness, and clean search visibility."
-  },
-  {
-    question: "Why should I hire a bespoke web development team rather than using rigid templates?",
-    answer: "Partnering with a dedicated web engineering team ensures your website is custom-engineered to achieve strong Core Web Vitals performance, maintain full code ownership, and capture organic leads."
-  },
-  {
     question: "Why choose Joy Digital as your web development and SEO partner?",
-    answer: "Joy Digital stands out by combining modern Next.js web development with technical SEO foundations and conversion-focused design. We help businesses attract and convert qualified enquiries."
-  },
-  {
-    question: "What should businesses look for when partnering with a digital agency?",
-    answer: "Prioritize agencies with proven Core Web Vitals performance, transparent conversion tracking, and custom strategy execution. Joy Digital provides end-to-end web development, technical search optimization, and lead funnels tailored to your growth goals."
-  },
-  {
-    question: "Why choose Joy Digital for web development services?",
-    answer: "We specialize in custom Next.js and React architecture. We engineer fast, responsive platforms designed to rank on search engines, deliver smooth user experiences on mobile and desktop, and generate consistent customer enquiries."
+    answer: "We build fast, custom Next.js and React websites with built-in admin panels, technical SEO foundations, and conversion-focused design—so you own your code, manage content yourself, and turn visitors into enquiries."
   },
   {
     question: "What is the difference between web design and web development?",
@@ -99,13 +83,13 @@ export const HOME_FAQS = [
   },
   {
     question: "How do I start a project with Joy Digital?",
-    answer: "The easiest way is to fill out our Free Website Audit form on the homepage, or message us directly on WhatsApp at +91 90800 26133. We will analyze your inputs and present a flat-rate proposal."
+    answer: "The easiest way is to fill out our quote form on the homepage, or message us directly on WhatsApp at +91 90800 26133. We will analyze your inputs and present a flat-rate proposal."
   }
 ];
 
 interface HomePageComponentProps {
   country: string; // "us", "uk", "ae", "in", or "" (Global default)
-  latestPosts?: BlogPost[];
+  latestPosts?: BlogPostSummary[];
 }
 
 export default function HomePageComponent({ country, latestPosts }: HomePageComponentProps) {
@@ -216,10 +200,18 @@ export default function HomePageComponent({ country, latestPosts }: HomePageComp
 
   const currentFaqs = localizedData?.faqs || HOME_FAQS;
 
-  // 3. SERVICES LIST
+  // 3. SERVICES LIST (Focused on Website Development & Admin Panels)
   const SERVICES = [
     {
-      icon: "fa-solid  fa-cubes",
+      icon: "fa-solid fa-sliders text-[#C9F600]",
+      title: "Website + Custom Admin Panel",
+      description: "Dynamic Next.js websites with a tailored admin dashboard—just like our You & Me Voyage build—so you control packages, blogs, and leads easily.",
+      benefits: ["Custom easy-to-use Admin Panel", "Instant WhatsApp & email lead alerts", "Built-in SEO-ready structure"],
+      href: "/dynamic-website-development",
+      cta: "Explore Admin Panel Websites"
+    },
+    {
+      icon: "fa-solid fa-cubes",
       title: "Custom Website Development",
       description: "Bespoke Next.js and React websites built for high performance, responsive design, and full code ownership.",
       benefits: ["Fast performance & Core Web Vitals", "Clean and secure code architecture", "Full code and IP ownership"],
@@ -227,124 +219,52 @@ export default function HomePageComponent({ country, latestPosts }: HomePageComp
       cta: "Explore Custom Web Dev"
     },
     {
+      icon: "fa-solid fa-plane-departure text-[#C9F600]",
+      title: "Travel & Tour Operator Websites",
+      description: "Custom booking portals and high-converting websites specifically designed for Tour Operators, Travel Agencies, and DMCs.",
+      benefits: ["Dynamic day-by-day itineraries", "Direct WhatsApp booking", "Tour package Admin CMS"],
+      href: "/tour-operator-website-development",
+      cta: "Explore Tour Operator Dev"
+    },
+    {
       icon: "fa-solid fa-laptop-code",
-      title: "Website Design",
-      description: "Clean, responsive user interfaces custom-designed to match your brand identity and optimize visitor engagement flow.",
+      title: "Business Website Design",
+      description: "Clean, responsive user interfaces custom-designed to match your brand identity and convert visitors into enquiries.",
       benefits: ["Mobile-first user flows", "Frictionless navigations", "High-impact layouts"],
       href: "/web-design-services",
       cta: "Explore Web Design"
     },
     {
-      icon: "fa-brands fa-react text-[#C9F600]",
-      title: "Next.js Development Agency",
-      description: "Next.js web development delivering modern, fast, and scalable web solutions for growing businesses.",
-      benefits: ["Fast page rendering", "Server-side and static optimization", "Scalable component architecture"],
-      href: "/nextjs-development-agency",
-      cta: "Explore Next.js Agency"
-    },
-    {
       icon: "fa-solid fa-arrows-rotate text-[#C9F600]",
       title: "WordPress to Next.js Migration",
-      description: "Smooth migration of slow WordPress sites to modern Next.js architecture with full 301 redirect mapping to protect your SEO.",
-      benefits: ["Faster loading times", "Careful SEO structure preservation", "Reduced plugin dependencies"],
+      description: "Smooth migration of slow WordPress sites to modern Next.js architecture with full 301 redirect mapping to protect your rankings.",
+      benefits: ["Faster loading times", "Careful URL structure preservation", "Zero plugin bloat"],
       href: "/wordpress-to-nextjs-migration",
       cta: "Explore WP Migration"
     },
     {
-      icon: "fa-solid fa-brain text-[#C9F600]",
-      title: "AI Search Optimization (GEO)",
-      description: "Generative Engine Optimization (GEO) to get your business cited across ChatGPT Search, Perplexity, Google Gemini, and Claude.",
-      benefits: ["LLM entity citation", "AI search authority", "Knowledge graph sync"],
-      href: "/ai-search-optimization",
-      cta: "Explore AI Search (GEO)"
-    },
-    {
-      icon: "fa-solid fa-bolt",
-      title: "Static Website Development",
-      description: "Pre-rendered static websites built with Next.js & React for fast loading, high reliability, and minimal hosting overhead.",
-      benefits: ["Fast page delivery", "Minimal server maintenance", "Secure and reliable setup"],
-      href: "/static-website-development",
-      cta: "Explore Static Web Dev"
-    },
-    {
-      icon: "fa-solid fa-id-card",
-      title: "Portfolio Website Development",
-      description: "High-impact custom portfolio websites for consultants, executives, agency owners, architects, and creative professionals.",
-      benefits: ["Personal brand authority", "Filterable work galleries", "Direct WhatsApp triggers"],
-      href: "/portfolio-website-development",
-      cta: "Explore Portfolio Web Dev"
-    },
-    {
-      icon: "fa-solid  fa-bullseye",
-      title: "Landing Page Development",
-      description: "Distraction-free PPC & campaign landing pages engineered to convert Google/Meta ad clicks into qualified leads.",
-      benefits: ["High ROAS conversion funnels", "Frictionless form fields", "A/B test ready layouts"],
-      href: "/landing-page-development",
-      cta: "Explore Landing Page Dev"
-    },
-    {
-      icon: "fa-solid fa-code",
-      title: "Web Development",
-      description: "Premium Next.js, React, and TypeScript development. We compile semantic, light, and modular code structures.",
-      benefits: ["Blazing fast CDN pre-renders", "Serverless cloud setup", "Clean reusable components"],
-      href: "/website-development",
-      cta: "Explore Web Dev"
-    },
-    {
-      icon: "fa-solid fa-plane-departure text-[#C9F600]",
-      title: "Tour Operator Website Dev",
-      description: "Custom booking portals and high-converting websites specifically designed for global Tour Operators and DMCs.",
-      benefits: ["Dynamic day-by-day itineraries", "Direct WhatsApp booking", "Seasonal pricing CMS"],
-      href: "/tour-operator-website-development",
-      cta: "Explore Tour Operator Dev"
-    },
-    {
       icon: "fa-solid fa-cart-shopping",
       title: "E-commerce Development",
-      description: "Highly performant storefront checkouts using modern engines to support cart speeds and checkout conversion rates.",
-      benefits: ["Speedy headless stores", "Secure checkout", "Seamless catalog syncs"],
+      description: "Fast online storefronts engineered to boost product browsing speed, mobile checkout UX, and order enquiries.",
+      benefits: ["Speedy catalog browsing", "Secure checkout integrations", "Product management dashboard"],
       href: "/ecommerce-website-development",
       cta: "Explore E-commerce"
     },
     {
-      icon: "fa-solid fa-magnifying-glass-chart",
-      title: "SEO Services",
-      description: "Technical, structural, and semantic SEO audits to get your content indexed and ranked on Google search rankings.",
-      benefits: ["Lighthouse speed setups", "Canonical mapping audits", "Rich schema structures"],
-      href: "/seo-services",
-      cta: "Explore SEO"
+      icon: "fa-solid fa-bullseye",
+      title: "Landing Page Development",
+      description: "Distraction-free campaign landing pages engineered to convert ad clicks and WhatsApp traffic into qualified leads.",
+      benefits: ["High conversion layouts", "Frictionless enquiry forms", "Mobile-first speed"],
+      href: "/landing-page-development",
+      cta: "Explore Landing Page Dev"
     },
     {
-      icon: "fa-solid fa-map-location-dot",
-      title: "Local SEO",
-      description: "Proximity keyword optimizations to secure map pack exposure for high-intent nearby commercial searches.",
-      benefits: ["Maps citation syncs", "Geo-targeted landings", "Review acquisition funnels"],
-      href: "/local-seo-services",
-      cta: "Explore Local SEO"
-    },
-    {
-      icon: "fa-solid fa-circle-nodes",
-      title: "Google Business Profile Optimization",
-      description: "GMB parameters configuration, category optimizations, and geotag updates to capture phone calls.",
-      benefits: ["Local Map Pack optimization", "Category audits", "Directory alignments"],
-      href: "/google-business-profile-setup",
-      cta: "Explore GBP Setup"
-    },
-    {
-      icon: "fa-solid fa-chart-line",
-      title: "Digital Marketing",
-      description: "ROI-focused pay-per-click (PPC) strategies and landing pages designed to drive inbound lead registrations.",
-      benefits: ["Google/Meta ad configurations", "Distraction-free landers", "Conversion pixel setups"],
-      href: "/digital-marketing-services",
-      cta: "Explore Digital Marketing"
-    },
-    {
-      icon: "fa-solid fa-pen-nib",
-      title: "Logo & Brand Design",
-      description: "Corporate identity kits including scalable vector SVG marks, custom color guidelines, and media assets.",
-      benefits: ["Scalable vector SVG marks", "Palette definitions", "Identity asset packs"],
-      href: "/logo-design-services",
-      cta: "Explore Brand Design"
+      icon: "fa-solid fa-bolt",
+      title: "Static Business Websites",
+      description: "Pre-rendered websites built with Next.js & React for instant loading, high reliability, and minimal hosting cost.",
+      benefits: ["Fast page delivery", "Minimal server maintenance", "Secure and reliable setup"],
+      href: "/static-website-development",
+      cta: "Explore Static Web Dev"
     }
   ];
 
@@ -441,6 +361,9 @@ export default function HomePageComponent({ country, latestPosts }: HomePageComp
         
         {/* INFINITE SCROLLING MARQUEE TICKER */}
         <ServicesMarquee />
+
+        {/* FEATURED CLIENT PROOF (You & Me Voyage — Website + Admin Panel) */}
+        <PortfolioSection />
         
         {/* 2. INDUSTRY SPECIALIZATION SECTION (MULTI-INDUSTRY TABBED SELECTOR) */}
         <IndustrySpecializationSection />
@@ -510,10 +433,10 @@ export default function HomePageComponent({ country, latestPosts }: HomePageComp
             
             <div className="text-center mt-12">
               <Link 
-                href="/free-website-audit"
+                href="/contact"
                 className="inline-flex items-center gap-2 bg-[#C9F600] text-[#3B1580] hover:opacity-90 font-bold text-xs px-8 py-4 rounded-xl shadow-md transition-all duration-200 hover:-translate-y-0.5"
               >
-                Find Out Your Website Bottlenecks Now
+                Request a Custom Website Quote
                 <i className="fa-solid fa-arrow-right" />
               </Link>
             </div>
@@ -525,13 +448,13 @@ export default function HomePageComponent({ country, latestPosts }: HomePageComp
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center max-w-3xl mx-auto mb-16 reveal-hidden">
               <span className="text-xs font-bold text-[#C9F600] uppercase tracking-widest block mb-3">
-                Our Services
+                Our Core Focus
               </span>
               <h2 className="text-3xl font-extrabold text-[#FFFFFF] mb-4">
-                Website Development & SEO Services
+                Website Development &amp; Admin Panel Services
               </h2>
               <p className="text-xs sm:text-sm text-[#FFFFFF]/80 font-semibold">
-                Custom layouts designed for search engine exposure, mobile responsive compatibility, and client actions.
+                Fast, custom-coded business websites with built-in SEO foundations, mobile responsiveness, and easy admin control.
               </p>
             </div>
 
@@ -577,19 +500,19 @@ export default function HomePageComponent({ country, latestPosts }: HomePageComp
               ))}
             </div>
 
-            {/* Regional Local SEO / Metro Market Quick Links */}
-            <div className="mt-12 p-6 bg-[#3B1580] border border-[#FFFFFF]/20 rounded-2xl flex flex-wrap items-center justify-between gap-4 text-left">
-              <div>
-                <span className="text-xs font-extrabold text-[#FFFFFF] block mb-1">
-                  {localizedData?.metroFocus?.title || "Looking for Local SEO & Google Maps Rankings?"}
-                </span>
-                <p className="text-[11px] text-[#FFFFFF]/80">
-                  {localizedData?.metroFocus?.description || "Dominate search results and local pack queries in Chennai with our sub-second Next.js optimization."}
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center gap-3">
-                {localizedData?.metroFocus ? (
-                  localizedData.metroFocus.regions.map((reg, regIdx) => (
+            {/* Regional Metro Quick Links (Only shown for explicit localized metro configs) */}
+            {localizedData?.metroFocus && (
+              <div className="mt-12 p-6 bg-[#3B1580] border border-[#FFFFFF]/20 rounded-2xl flex flex-wrap items-center justify-between gap-4 text-left">
+                <div>
+                  <span className="text-xs font-extrabold text-[#FFFFFF] block mb-1">
+                    {localizedData.metroFocus.title}
+                  </span>
+                  <p className="text-[11px] text-[#FFFFFF]/80">
+                    {localizedData.metroFocus.description}
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  {localizedData.metroFocus.regions.map((reg, regIdx) => (
                     <Link
                       key={`metro-reg-${regIdx}`}
                       href={reg.href}
@@ -598,39 +521,10 @@ export default function HomePageComponent({ country, latestPosts }: HomePageComp
                       <i className="fa-solid fa-location-dot text-xs" />
                       {reg.label}
                     </Link>
-                  ))
-                ) : (
-                  <>
-                    <Link
-                      href="/seo-services-chennai"
-                      className="inline-flex items-center gap-1.5 bg-[#3B1580] border border-[#FFFFFF]/25 text-[#C9F600] hover:border-[#C9F600] hover:text-[#C9F600] px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-sm"
-                    >
-                      <i className="fa-solid fa-location-dot text-xs" />
-                      SEO Services in Chennai
-                    </Link>
-                    <Link
-                      href="/website-development-company-chennai"
-                      className="inline-flex items-center gap-1.5 bg-[#3B1580] border border-[#FFFFFF]/25 text-[#C9F600] hover:border-[#C9F600] hover:text-[#C9F600] px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-sm"
-                    >
-                      <i className="fa-solid fa-code text-xs" />
-                      Web Development Chennai
-                    </Link>
-                    <Link
-                      href="/seo-services-madurai"
-                      className="inline-flex items-center gap-1.5 bg-[#3B1580] border border-[#FFFFFF]/20 text-[#FFFFFF]/80 hover:text-[#C9F600] px-4 py-2 rounded-xl text-xs font-bold transition-all"
-                    >
-                      SEO Services Madurai
-                    </Link>
-                    <Link
-                      href="/seo-company-coimbatore"
-                      className="inline-flex items-center gap-1.5 bg-[#3B1580] border border-[#FFFFFF]/20 text-[#FFFFFF]/80 hover:text-[#C9F600] px-4 py-2 rounded-xl text-xs font-bold transition-all"
-                    >
-                      SEO Company Coimbatore
-                    </Link>
-                  </>
-                )}
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </section>
 
@@ -868,18 +762,20 @@ export default function HomePageComponent({ country, latestPosts }: HomePageComp
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link
-                  href="/free-website-audit"
+                  href="/contact"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#C9F600] hover:opacity-90 text-[#3B1580] font-extrabold text-sm transition-all shadow-md hover:-translate-y-0.5 active:translate-y-0"
                 >
-                  <span>Get a Free Website Audit</span>
+                  <span>Get a Free Quote</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-                <Link
-                  href="/contact"
+                <TrackedWaLink
+                  href="https://wa.me/919080026133?text=Hi%20Joy%20Digital,%20I%27d%20like%20to%20get%20a%20free%20quote%20for%20a%20website."
+                  location="homepage_mid_cta"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#3B1580] hover:bg-[#3B1580]/80 border border-[#FFFFFF]/30 hover:border-[#C9F600] text-[#FFFFFF] hover:text-[#C9F600] font-extrabold text-sm transition-all hover:-translate-y-0.5 active:translate-y-0"
                 >
-                  <span>Contact Joy Digital</span>
-                </Link>
+                  <i className="fa-brands fa-whatsapp text-base" />
+                  <span>WhatsApp Us</span>
+                </TrackedWaLink>
               </div>
             </div>
 
@@ -895,7 +791,7 @@ export default function HomePageComponent({ country, latestPosts }: HomePageComp
         </section>
         */}
 
-        <PortfolioSection />
+        {/* PortfolioSection moved up right under hero for immediate proof */}
 
         {/* 9. CASE STUDIES WITH COUNT-UP NUMERICAL COUNTERS */}
         {SHOW_CASE_STUDY_METRICS && (
@@ -979,23 +875,8 @@ export default function HomePageComponent({ country, latestPosts }: HomePageComp
             </div>
 
             {/* Elfsight Google Reviews Live Slider */}
-            <div className="w-full mb-12">
+            <div className="w-full">
               <GoogleReviewsWidget />
-            </div>
-
-            {/* Promotion card inviting new reviews */}
-            <div className="bg-[#3B1580] border border-[#FFFFFF]/20 p-8 rounded-[24px] shadow-sm max-w-xl mx-auto text-center reveal-hidden">
-              <h3 className="text-sm font-extrabold text-[#FFFFFF] uppercase tracking-wider mb-2">Are you our next success story?</h3>
-              <p className="text-xs text-[#FFFFFF]/80 font-medium leading-relaxed mb-4">
-                We work closely with startup founders and local operators worldwide. Start a campaign with us and share your review when we deploy!
-              </p>
-              <GetQuoteModal
-                triggerText="Inquire About a Project Now →"
-                source="Success Story Review Inquire CTA"
-                triggerClassName="text-xs font-bold text-[#C9F600] hover:underline cursor-pointer inline-flex items-center justify-center transition-colors"
-                replaceClassName
-                hideIcons
-              />
             </div>
           </div>
         </section>
@@ -1018,231 +899,12 @@ export default function HomePageComponent({ country, latestPosts }: HomePageComp
             <PricingSection country={country} />
             
             <p className="text-[10px] text-[#FFFFFF]/70 font-medium uppercase tracking-wider text-center mt-8">
-              Need a custom layout or dedicated corporate contract? <a href="https://wa.me/919080026133" className="text-[#C9F600] underline hover:underline">Chat with our engineers</a>.
+              Need a custom layout or dedicated corporate contract? <a href="https://wa.me/919080026133" className="text-[#C9F600] underline hover:underline">WhatsApp Us</a>.
             </p>
           </div>
         </section>
 
-        <section className="cv-auto py-20 bg-[#3B1580] border-b border-[#FFFFFF]/15 relative z-10">
-          <div className="max-w-7xl mx-auto px-6">
-            
-            {/* Heading area */}
-            <div className="text-center max-w-3xl mx-auto mb-16 reveal-hidden">
-              <span className="text-xs font-bold text-[#C9F600] uppercase tracking-widest block mb-3">
-                Free Resources
-              </span>
-              <h2 className="text-3xl font-extrabold text-[#FFFFFF] mb-4">
-                Free Online Business Tools & Calculators
-              </h2>
-              <p className="text-xs sm:text-sm text-[#FFFFFF]/80 font-semibold leading-relaxed">
-                Free, fast and easy-to-use online tools for businesses, freelancers, students and professionals. Calculate GST, create invoices and quotations, generate QR codes, improve website SEO and simplify everyday business tasks — completely online.
-              </p>
-            </div>
-
-            {/* Grid layout - 3 cols desktop, 2 cols tablet, 1 col mobile */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-              
-              {/* GST Calculator */}
-              <div className="p-8 bg-[#3B1580] border border-[#FFFFFF]/20 rounded-[24px] shadow-sm hover:shadow-xl hover:border-[#C9F600] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between text-left reveal-hidden group">
-                <div>
-                  <div className="w-12 h-12 rounded-xl bg-[#3B1580] border border-[#FFFFFF]/20 flex items-center justify-center text-[#C9F600] text-xl mb-6 shadow-sm group-hover:scale-110 group-hover:bg-[#C9F600] group-hover:text-[#3B1580] transition-all duration-300">
-                    <i className="fa-solid fa-calculator" />
-                  </div>
-                  <h3 className="text-base font-extrabold text-[#FFFFFF] mb-3 group-hover:text-[#C9F600] transition-colors">
-                    GST Calculator
-                  </h3>
-                  <p className="text-xs text-[#FFFFFF]/80 leading-relaxed font-medium mb-6">
-                    Calculate GST inclusive and exclusive prices instantly with our free GST calculator.
-                  </p>
-                </div>
-                <div className="border-t border-[#FFFFFF]/15 pt-4 mt-2 flex flex-col gap-3">
-                  <div className="flex flex-wrap gap-1">
-                    <span className="text-[9px] font-medium text-[#FFFFFF]/70 bg-[#3B1580] border border-[#FFFFFF]/20 px-2 py-0.5 rounded">GST Calculator</span>
-                    <span className="text-[9px] font-medium text-[#FFFFFF]/70 bg-[#3B1580] border border-[#FFFFFF]/20 px-2 py-0.5 rounded">GST Online</span>
-                    <span className="text-[9px] font-medium text-[#FFFFFF]/70 bg-[#3B1580] border border-[#FFFFFF]/20 px-2 py-0.5 rounded">India</span>
-                  </div>
-                  <Link href="/gst-calculator" className="text-xs font-bold text-[#C9F600] flex items-center gap-1.5 group-hover:underline transition-colors">
-                    Use GST Calculator &rarr;
-                  </Link>
-                </div>
-              </div>
-
-              {/* Invoice Generator */}
-              <div className="p-8 bg-[#3B1580] border border-[#FFFFFF]/20 rounded-[24px] shadow-sm hover:shadow-xl hover:border-[#C9F600] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between text-left reveal-hidden group">
-                <div>
-                  <div className="w-12 h-12 rounded-xl bg-[#3B1580] border border-[#FFFFFF]/20 flex items-center justify-center text-[#C9F600] text-xl mb-6 shadow-sm group-hover:scale-110 group-hover:bg-[#C9F600] group-hover:text-[#3B1580] transition-all duration-300">
-                    <i className="fa-solid fa-file-invoice-dollar" />
-                  </div>
-                  <h3 className="text-base font-extrabold text-[#FFFFFF] mb-3 group-hover:text-[#C9F600] transition-colors">
-                    Invoice Generator
-                  </h3>
-                  <p className="text-xs text-[#FFFFFF]/80 leading-relaxed font-medium mb-6">
-                    Create professional invoices online quickly and easily.
-                  </p>
-                </div>
-                <div className="border-t border-[#FFFFFF]/15 pt-4 mt-2 flex flex-col gap-3">
-                  <div className="flex flex-wrap gap-1">
-                    <span className="text-[9px] font-medium text-[#FFFFFF]/70 bg-[#3B1580] border border-[#FFFFFF]/20 px-2 py-0.5 rounded">Invoice Generator</span>
-                    <span className="text-[9px] font-medium text-[#FFFFFF]/70 bg-[#3B1580] border border-[#FFFFFF]/20 px-2 py-0.5 rounded">Free Maker</span>
-                    <span className="text-[9px] font-medium text-[#FFFFFF]/70 bg-[#3B1580] border border-[#FFFFFF]/20 px-2 py-0.5 rounded">GST Invoice</span>
-                  </div>
-                  <Link href="/invoice-generator" className="text-xs font-bold text-[#C9F600] flex items-center gap-1.5 group-hover:underline transition-colors">
-                    Create Invoice &rarr;
-                  </Link>
-                </div>
-              </div>
-
-              {/* Quotation Generator */}
-              <div className="p-8 bg-[#3B1580] border border-[#FFFFFF]/20 rounded-[24px] shadow-sm hover:shadow-xl hover:border-[#C9F600] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between text-left reveal-hidden group">
-                <div>
-                  <div className="w-12 h-12 rounded-xl bg-[#3B1580] border border-[#FFFFFF]/20 flex items-center justify-center text-[#C9F600] text-xl mb-6 shadow-sm group-hover:scale-110 group-hover:bg-[#C9F600] group-hover:text-[#3B1580] transition-all duration-300">
-                    <i className="fa-solid fa-file-signature" />
-                  </div>
-                  <h3 className="text-base font-extrabold text-[#FFFFFF] mb-3 group-hover:text-[#C9F600] transition-colors">
-                    Quotation Generator
-                  </h3>
-                  <p className="text-xs text-[#FFFFFF]/80 leading-relaxed font-medium mb-6">
-                    Create professional business quotations online in minutes.
-                  </p>
-                </div>
-                <div className="border-t border-[#FFFFFF]/15 pt-4 mt-2 flex flex-col gap-3">
-                  <div className="flex flex-wrap gap-1">
-                    <span className="text-[9px] font-medium text-[#FFFFFF]/70 bg-[#3B1580] border border-[#FFFFFF]/20 px-2 py-0.5 rounded">Quotation Generator</span>
-                    <span className="text-[9px] font-medium text-[#FFFFFF]/70 bg-[#3B1580] border border-[#FFFFFF]/20 px-2 py-0.5 rounded">Quotation Maker</span>
-                    <span className="text-[9px] font-medium text-[#FFFFFF]/70 bg-[#3B1580] border border-[#FFFFFF]/20 px-2 py-0.5 rounded">Online</span>
-                  </div>
-                  <Link href="/quotation-generator" className="text-xs font-bold text-[#C9F600] flex items-center gap-1.5 group-hover:underline transition-colors">
-                    Create Quotation &rarr;
-                  </Link>
-                </div>
-              </div>
-
-              {/* QR Code Generator */}
-              <div className="p-8 bg-[#3B1580] border border-[#FFFFFF]/20 rounded-[24px] shadow-sm hover:shadow-xl hover:border-[#C9F600] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between text-left reveal-hidden group">
-                <div>
-                  <div className="w-12 h-12 rounded-xl bg-[#3B1580] border border-[#FFFFFF]/20 flex items-center justify-center text-[#C9F600] text-xl mb-6 shadow-sm group-hover:scale-110 group-hover:bg-[#C9F600] group-hover:text-[#3B1580] transition-all duration-300">
-                    <i className="fa-solid fa-qrcode" />
-                  </div>
-                  <h3 className="text-base font-extrabold text-[#FFFFFF] mb-3 group-hover:text-[#C9F600] transition-colors">
-                    QR Code Generator
-                  </h3>
-                  <p className="text-xs text-[#FFFFFF]/80 leading-relaxed font-medium mb-6">
-                    Generate free QR codes for websites, WhatsApp, contact details and business use.
-                  </p>
-                </div>
-                <div className="border-t border-[#FFFFFF]/15 pt-4 mt-2 flex flex-col gap-3">
-                  <div className="flex flex-wrap gap-1">
-                    <span className="text-[9px] font-medium text-[#FFFFFF]/70 bg-[#3B1580] border border-[#FFFFFF]/20 px-2 py-0.5 rounded">QR Code Generator</span>
-                    <span className="text-[9px] font-medium text-[#FFFFFF]/70 bg-[#3B1580] border border-[#FFFFFF]/20 px-2 py-0.5 rounded">Free QR</span>
-                    <span className="text-[9px] font-medium text-[#FFFFFF]/70 bg-[#3B1580] border border-[#FFFFFF]/20 px-2 py-0.5 rounded">WhatsApp QR</span>
-                  </div>
-                  <Link href="/qr-code-generator" className="text-xs font-bold text-[#C9F600] flex items-center gap-1.5 group-hover:underline transition-colors">
-                    Generate QR Code &rarr;
-                  </Link>
-                </div>
-              </div>
-
-              {/* SEO Audit Tool */}
-              <div className="p-8 bg-[#3B1580] border border-[#FFFFFF]/20 rounded-[24px] shadow-sm hover:shadow-xl hover:border-[#C9F600] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between text-left reveal-hidden group">
-                <div>
-                  <div className="w-12 h-12 rounded-xl bg-[#3B1580] border border-[#FFFFFF]/20 flex items-center justify-center text-[#C9F600] text-xl mb-6 shadow-sm group-hover:scale-110 group-hover:bg-[#C9F600] group-hover:text-[#3B1580] transition-all duration-300">
-                    <i className="fa-solid fa-chart-line" />
-                  </div>
-                  <h3 className="text-base font-extrabold text-[#FFFFFF] mb-3 group-hover:text-[#C9F600] transition-colors">
-                    SEO Audit Tool
-                  </h3>
-                  <p className="text-xs text-[#FFFFFF]/80 leading-relaxed font-medium mb-6">
-                    Check your website&apos;s basic SEO performance and discover opportunities to improve search visibility.
-                  </p>
-                </div>
-                <div className="border-t border-[#FFFFFF]/15 pt-4 mt-2 flex flex-col gap-3">
-                  <div className="flex flex-wrap gap-1">
-                    <span className="text-[9px] font-medium text-[#FFFFFF]/70 bg-[#3B1580] border border-[#FFFFFF]/20 px-2 py-0.5 rounded">SEO Checker</span>
-                    <span className="text-[9px] font-medium text-[#FFFFFF]/70 bg-[#3B1580] border border-[#FFFFFF]/20 px-2 py-0.5 rounded">Free Audit</span>
-                    <span className="text-[9px] font-medium text-[#FFFFFF]/70 bg-[#3B1580] border border-[#FFFFFF]/20 px-2 py-0.5 rounded">SEO Tool</span>
-                  </div>
-                  <Link href="/seo-audit-tool" className="text-xs font-bold text-[#C9F600] flex items-center gap-1.5 group-hover:underline transition-colors">
-                    Check SEO &rarr;
-                  </Link>
-                </div>
-              </div>
-
-              {/* Image Compressor */}
-              <div className="p-8 bg-[#3B1580] border border-[#FFFFFF]/20 rounded-[24px] shadow-sm hover:shadow-xl hover:border-[#C9F600] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between text-left reveal-hidden group">
-                <div>
-                  <div className="w-12 h-12 rounded-xl bg-[#3B1580] border border-[#FFFFFF]/20 flex items-center justify-center text-[#C9F600] text-xl mb-6 shadow-sm group-hover:scale-110 group-hover:bg-[#C9F600] group-hover:text-[#3B1580] transition-all duration-300">
-                    <i className="fa-solid fa-file-image" />
-                  </div>
-                  <h3 className="text-base font-extrabold text-[#FFFFFF] mb-3 group-hover:text-[#C9F600] transition-colors">
-                    Image Compressor
-                  </h3>
-                  <p className="text-xs text-[#FFFFFF]/80 leading-relaxed font-medium mb-6">
-                    Compress images online and reduce file size while maintaining good image quality.
-                  </p>
-                </div>
-                <div className="border-t border-[#FFFFFF]/15 pt-4 mt-2 flex flex-col gap-3">
-                  <div className="flex flex-wrap gap-1">
-                    <span className="text-[9px] font-medium text-[#FFFFFF]/70 bg-[#3B1580] border border-[#FFFFFF]/20 px-2 py-0.5 rounded">Compress Image</span>
-                    <span className="text-[9px] font-medium text-[#FFFFFF]/70 bg-[#3B1580] border border-[#FFFFFF]/20 px-2 py-0.5 rounded">JPG / PNG</span>
-                    <span className="text-[9px] font-medium text-[#FFFFFF]/70 bg-[#3B1580] border border-[#FFFFFF]/20 px-2 py-0.5 rounded">Compress Online</span>
-                  </div>
-                  <Link href="/image-compressor" className="text-xs font-bold text-[#C9F600] flex items-center gap-1.5 group-hover:underline transition-colors">
-                    Compress Image &rarr;
-                  </Link>
-                </div>
-              </div>
-
-            </div>
-
-            {/* View All Tools CTA Button */}
-            <div className="text-center mb-16 reveal-hidden">
-              <Link
-                href="/free-tools"
-                className="inline-flex items-center gap-2 bg-[#C9F600] hover:opacity-90 text-[#3B1580] font-bold text-xs px-8 py-4 rounded-xl shadow-md transition-all group"
-              >
-                Explore All Free Tools <i className="fa-solid fa-arrow-right-long text-xs group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </div>
-
-            {/* Homepage SEO Paragraph Content block */}
-            <div className="max-w-4xl mx-auto border-t border-[#FFFFFF]/20 pt-12 pb-6 text-left reveal-hidden">
-              <h3 className="text-sm font-bold text-[#FFFFFF] uppercase tracking-wider mb-3">Free Online Tools for Businesses</h3>
-              <p className="text-xs text-[#FFFFFF]/80 leading-relaxed font-semibold">
-                Joy Digital provides a growing collection of free online business tools designed to make everyday tasks faster and easier. Use our GST calculator, invoice generator, quotation generator, QR code generator, SEO audit tool and image compressor directly from your browser. These tools are designed for businesses, freelancers, professionals and individuals who want simple solutions without complicated software.
-              </p>
-            </div>
-
-            
-
-            {/* Lead Gen block */}
-            <div className="bg-[#3B1580] border border-[#FFFFFF]/25 p-8 sm:p-12 rounded-[24px] shadow-xl text-left flex flex-col justify-between hover:border-[#C9F600] transition-colors max-w-5xl mx-auto mt-8 reveal-hidden">
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-                <div className="md:col-span-8">
-                  <h3 className="text-lg sm:text-xl font-black text-[#FFFFFF] mb-3">Need a Website or Digital Solution for Your Business?</h3>
-                  <p className="text-xs sm:text-sm text-[#FFFFFF]/80 leading-relaxed font-medium">
-                    From professional websites and e-commerce solutions to SEO and digital marketing, Joy Digital helps businesses build a stronger online presence.
-                  </p>
-                </div>
-                <div className="md:col-span-4 flex flex-col gap-3 justify-end">
-                  <Link
-                    href="/free-website-audit"
-                    className="w-full bg-[#C9F600] text-[#3B1580] hover:opacity-90 text-center font-bold text-xs py-3.5 px-6 rounded-xl shadow-md transition-all cursor-pointer inline-flex items-center justify-center"
-                  >
-                    Get a Free Website Audit
-                  </Link>
-                  <TrackedWaLink
-                    href="https://wa.me/919080026133?text=Hello%20Joy%20Digital,%20I%20saw%20your%20free%20business%20tools%20and%20I'd%20like%2520to%2520get%2520a%2520free%2520consultation%2520for%2520my%2520business."
-                    location="free_tools_cta"
-                    className="bg-[#3B1580] hover:bg-[#3B1580]/80 border border-[#FFFFFF]/30 hover:border-[#C9F600] text-[#FFFFFF] hover:text-[#C9F600] text-center font-bold text-xs py-3.5 px-6 rounded-xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-1.5"
-                  >
-                    <i className="fa-brands fa-whatsapp text-sm" /> Chat on WhatsApp
-                  </TrackedWaLink>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </section>
+        {/* Free Online Business Tools section hidden from Homepage to keep focus on Website Development */}
 
         {/* 11.5 LATEST BLOG POSTS (Only rendered when posts exist) */}
         {latestPosts && latestPosts.length > 0 && (
@@ -1254,7 +916,7 @@ export default function HomePageComponent({ country, latestPosts }: HomePageComp
                     Latest Insights & Guides
                   </span>
                   <h2 className="text-3xl font-extrabold text-[#FFFFFF]">
-                    Web Development & SEO Articles
+                    Website Development &amp; Growth Guides
                   </h2>
                 </div>
                 <Link
@@ -1331,19 +993,19 @@ export default function HomePageComponent({ country, latestPosts }: HomePageComp
               Start Scaling Today
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-5 leading-tight">
-              Ready to Grow Your Business Online?
+              Ready to Launch a Custom Website + Admin Panel?
             </h2>
             <p className="text-sm md:text-base text-[#FFFFFF]/80 max-w-xl mx-auto mb-10 leading-relaxed font-normal">
-              Let&apos;s build a website and digital strategy designed around your business goals.
+              Let&apos;s build a fast, mobile-ready business website you can manage effortlessly—just like You &amp; Me Voyage.
             </p>
             
             <div className="flex flex-wrap items-center justify-center gap-4 w-full sm:w-auto">
               <TrackedLink
-                href="/free-website-audit"
-                eventName="Get Free Website Audit - Final"
+                href="/contact"
+                eventName="Get a Free Quote - Final"
                 className="w-full sm:w-auto bg-[#C9F600] hover:opacity-90 hover:scale-[1.025] hover:shadow-lg transition-all text-[#3B1580] font-bold text-xs px-8 py-4 rounded-xl shadow-md flex items-center justify-center gap-1.5 group"
               >
-                Get Free Website Audit
+                Get a Free Quote
                 <i className="fa-solid fa-arrow-right group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </TrackedLink>
               
@@ -1353,7 +1015,7 @@ export default function HomePageComponent({ country, latestPosts }: HomePageComp
                 className="w-full sm:w-auto bg-[#3B1580] hover:bg-[#3B1580]/80 border border-[#FFFFFF]/30 hover:border-[#C9F600] text-[#FFFFFF] hover:text-[#C9F600] hover:scale-[1.025] hover:shadow-lg transition-all font-bold text-xs px-8 py-4 rounded-xl shadow-md flex items-center justify-center gap-2 cursor-pointer"
               >
                 <i className="fa-brands fa-whatsapp text-lg animate-pulse" />
-                Chat with an Expert
+                WhatsApp Us
               </TrackedWaLink>
             </div>
           </div>

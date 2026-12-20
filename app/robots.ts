@@ -6,7 +6,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/admin/'],
+        disallow: ['/api/', '/admin/', '/thank-you', '/*?*'],
+        crawlDelay: 10,
       },
       {
         userAgent: [
@@ -20,7 +21,22 @@ export default function robots(): MetadataRoute.Robots {
           'Meta-ExternalAgent',
         ],
         allow: '/',
-        disallow: ['/api/', '/admin/'],
+        disallow: ['/api/', '/admin/', '/thank-you', '/*?*'],
+        crawlDelay: 10,
+      },
+      {
+        userAgent: [
+          'Bytespider',
+          'PetalBot',
+          'MJ12bot',
+          'SemrushBot',
+          'AhrefsBot',
+          'DotBot',
+          'BLEXBot',
+          'DataForSeoBot',
+          'CCBot',
+        ],
+        disallow: '/',
       },
     ],
     sitemap: 'https://www.joydigital.in/sitemap.xml',

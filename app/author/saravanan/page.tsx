@@ -6,7 +6,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import StickyWidgets from "@/components/ui/StickyWidgets";
 import JsonLd from "@/components/seo/JsonLd";
-import { getAllPosts } from "@/lib/blog";
+import { getPublishedPostSummaries } from "@/lib/blog";
 import { getPersonEntity, getOrganizationEntity, SITE_URL } from "@/lib/seo/schema";
 
 export const metadata: Metadata = {
@@ -23,14 +23,12 @@ export const metadata: Metadata = {
 };
 
 export default async function AuthorSaravananPage() {
-  const allPosts = await getAllPosts();
+  const allPosts = await getPublishedPostSummaries();
   const authorPosts = allPosts.filter(
     (post) =>
-      post.status !== "Draft" &&
-      post.status !== "Archived" &&
-      (post.author?.toLowerCase().includes("saravanan") ||
-        post.authorName?.toLowerCase().includes("saravanan") ||
-        !post.author)
+      post.author?.toLowerCase().includes("saravanan") ||
+      post.authorName?.toLowerCase().includes("saravanan") ||
+      !post.author
   );
 
   const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "joydiigtals@gmail.com";
@@ -73,7 +71,7 @@ export default async function AuthorSaravananPage() {
               <div className="lg:col-span-4 flex flex-col items-center text-center lg:items-start lg:text-left">
                 <div className="relative w-36 h-36 rounded-full overflow-hidden border-4 border-[#C9F600] shadow-2xl mb-6 bg-[#1F084E] ring-4 ring-[#C9F600]/20">
                   <Image
-                    src="/assets/images/founder.jpg"
+                    src="/assets/images/founder.webp"
                     alt="Saravanan L - Founder & Technical Web Specialist at Joy Digital"
                     fill
                     sizes="144px"
@@ -186,6 +184,7 @@ export default async function AuthorSaravananPage() {
                         alt={post.imageAlt || post.title}
                         fill
                         sizes="(max-width: 768px) 100vw, 33vw"
+                        loading="lazy"
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       <div className="absolute top-4 left-4 z-10">

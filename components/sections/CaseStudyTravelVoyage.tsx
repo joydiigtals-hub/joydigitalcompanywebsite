@@ -211,6 +211,7 @@ export default function CaseStudyTravelVoyage() {
                   width={1200}
                   height={750}
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 550px"
+                  loading="lazy"
                   priority={false}
                   className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                 />

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import StickyWidgets from "@/components/ui/StickyWidgets";
 
 function ThankYouContent() {
   const searchParams = useSearchParams();
@@ -208,7 +207,6 @@ export default function ThankYouClient() {
         </Suspense>
       </main>
       <Footer />
-      <StickyWidgets />
     </>
   );
 }

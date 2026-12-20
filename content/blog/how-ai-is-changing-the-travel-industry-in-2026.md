@@ -6,7 +6,7 @@ date: '2026-11-16'
 lastUpdatedDate: '2026-11-16'
 category: AI & Innovation
 author: Saravanan L
-image: "/assets/images/blog/travel-ai-trip-planner.png"
+image: "/assets/images/blog/travel-ai-trip-planner.webp"
 imageAlt: 'AI in Travel Industry Trends and Agentic Trip Planning 2026'
 imageCaption: 'How AI-driven search, automated itinerary generators, and AI agents are revolutionizing the global travel industry'
 tags:
@@ -67,11 +67,11 @@ faqs:
 ogTitle: 'How AI Is Changing the Travel Industry in 2026: What Travel Businesses Should Know'
 ogDescription: >-
   Explore how Artificial Intelligence, GEO, and Agentic AI are redefining tourism marketing, itinerary planning, and agency growth in 2026.
-ogImage: "/assets/images/blog/travel-ai-trip-planner.png"
+ogImage: "/assets/images/blog/travel-ai-trip-planner.webp"
 twitterTitle: 'How AI Is Changing the Travel Industry in 2026 | Joy Digital'
 twitterDescription: >-
   Discover how travel agencies and tour operators can harness AI technology in 2026 to scale direct bookings and dominate AI-powered search engines.
-twitterImage: "/assets/images/blog/travel-ai-trip-planner.png"
+twitterImage: "/assets/images/blog/travel-ai-trip-planner.webp"
 status: Published
 seoScore: 98
 ---
@@ -80,7 +80,7 @@ Artificial Intelligence (AI) has crossed the threshold from an experimental buzz
 
 For travel agencies, tour operators, and destination management companies (DMCs), this technological shift represents the single biggest redistribution of market share in over two decades.
 
-![AI in Travel Industry Trends and Agentic Trip Planning 2026](/assets/images/blog/travel-ai-trip-planner.png)
+![AI in Travel Industry Trends and Agentic Trip Planning 2026](/assets/images/blog/travel-ai-trip-planner.webp)
 
 Agencies that rely on static, slow brochures and 24-hour response cycles will be outpaced by agile competitors. Conversely, travel operators that embrace **AI-augmented travel advisory, Generative Engine Optimization (GEO), and intelligent automation** are experiencing unprecedented booking velocity and record profit margins.
 

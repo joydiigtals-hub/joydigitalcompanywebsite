@@ -3,7 +3,7 @@ import HomePageComponent, { HOME_FAQS } from "@/components/sections/HomePageComp
 import type { Metadata } from "next";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildPageGraphSchema, buildFaqPageSchema } from "@/lib/seo/schema";
-import { getAllPosts } from "@/lib/blog";
+import { getPublishedPostSummaries } from "@/lib/blog";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.joydigital.in"),
@@ -59,10 +59,7 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePageRoute() {
-  const posts = await getAllPosts();
-  const latestPosts = posts
-    .filter((p) => p.status !== "Draft" && p.status !== "Archived")
-    .slice(0, 3);
+  const latestPosts = await getPublishedPostSummaries(3);
 
   const homeGraph = buildPageGraphSchema({
     url: "https://www.joydigital.in/home",

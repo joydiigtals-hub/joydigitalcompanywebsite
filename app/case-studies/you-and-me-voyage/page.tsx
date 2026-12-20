@@ -131,7 +131,7 @@ export default function YouAndMeVoyageCaseStudyPage() {
         },
         "author": {
           "@type": "Person",
-          "name": "[OWNER_NAME]"
+          "name": "Founder, You & Me Voyage"
         },
         "reviewBody": "Joy Digital built our website completely custom. It looks great, it is fast, and we are getting leads from it."
       }

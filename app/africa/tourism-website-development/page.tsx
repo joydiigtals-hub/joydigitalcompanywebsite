@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     siteName: "Joy Digital",
     images: [
       {
-        url: "https://www.joydigital.in/assets/images/african-safari-hero.png",
+        url: "https://www.joydigital.in/assets/images/african-safari-hero.webp",
         width: 1200,
         height: 630,
         alt: "Custom Tourism Website Development for African Businesses",

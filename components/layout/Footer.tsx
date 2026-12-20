@@ -53,8 +53,8 @@ export default function Footer() {
             />
           </Link>
           <div className="text-[#FFFFFF]/80 text-xs leading-relaxed flex flex-col gap-3">
-            <p className="font-bold text-[#FFFFFF]">Websites, SEO &amp; Digital Marketing for Businesses Worldwide</p>
-            <p>Based in India, serving startups, small businesses, and growing companies globally. Delivering premium web solutions and conversion-focused search optimizations through direct remote collaboration.</p>
+            <p className="font-bold text-[#FFFFFF]">Custom Business Websites &amp; Admin Panels Worldwide</p>
+            <p>Based in India, building fast, custom-coded Next.js websites with tailored admin dashboards for startups, travel operators, and growing companies globally.</p>
           </div>
           <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
             <a
@@ -197,88 +197,13 @@ export default function Footer() {
           </h3>
           <ul className="flex flex-col space-y-2.5 text-xs text-[#FFFFFF]/80">
             <li>
-              <Link href="/digital-marketing-services" className="hover:text-[#C9F600] transition-colors duration-200 block">
-                Digital Marketing Services
-              </Link>
-            </li>
-            <li>
               <Link href={getRegionalHref("/website-development")} className="hover:text-[#C9F600] transition-colors duration-200 block">
                 Next.js Web Development
               </Link>
             </li>
             <li>
-              <Link href="/enterprise-web-solutions" className="hover:text-[#C9F600] transition-colors duration-200 block">
-                Enterprise Web Solutions
-              </Link>
-            </li>
-            <li>
-              <Link href="/ai-search-optimization" className="hover:text-[#C9F600] transition-colors duration-200 block">
-                AI Search Optimization (GEO)
-              </Link>
-            </li>
-            <li>
-              <Link href="/seo-services" className="hover:text-[#C9F600] transition-colors duration-200 block">
-                Enterprise B2B SEO
-              </Link>
-            </li>
-            <li>
-              <Link href="/website-seo" className="hover:text-[#C9F600] transition-colors duration-200 block">
-                Website SEO Services
-              </Link>
-            </li>
-            <li>
-              <Link href="/technical-seo" className="hover:text-[#C9F600] transition-colors duration-200 block">
-                Technical SEO Services
-              </Link>
-            </li>
-            <li>
-              <Link href="/on-page-seo" className="hover:text-[#C9F600] transition-colors duration-200 block">
-                On-Page SEO Services
-              </Link>
-            </li>
-            <li>
-              <Link href="/seo-content" className="hover:text-[#C9F600] transition-colors duration-200 block">
-                SEO Content Strategy
-              </Link>
-            </li>
-            <li>
-              <Link href="/web-design-services" className="hover:text-[#C9F600] transition-colors duration-200 block">
-                Website Design Services
-              </Link>
-            </li>
-            <li>
-              <Link href="/local-seo-services" className="hover:text-[#C9F600] transition-colors duration-200 block">
-                Local SEO Services
-              </Link>
-            </li>
-            <li>
-              <Link href="/google-business-profile-setup" className="hover:text-[#C9F600] transition-colors duration-200 block">
-                Google Business Profile Setup
-              </Link>
-            </li>
-            <li>
-              <Link href="/google-business-profile-optimization" className="hover:text-[#C9F600] transition-colors duration-200 block">
-                Google Business Profile Audit
-              </Link>
-            </li>
-            <li>
-              <Link href="/social-media-marketing" className="hover:text-[#C9F600] transition-colors duration-200 block">
-                Social Media Marketing
-              </Link>
-            </li>
-            <li>
-              <Link href="/logo-design-services" className="hover:text-[#C9F600] transition-colors duration-200 block">
-                Logo &amp; Branding Design
-              </Link>
-            </li>
-            <li>
-              <Link href="/ecommerce-website-development" className="hover:text-[#C9F600] transition-colors duration-200 block">
-                Headless E-commerce Web Dev
-              </Link>
-            </li>
-            <li>
-              <Link href="/custom-software-development" className="hover:text-[#C9F600] transition-colors duration-200 block">
-                Custom Software Development
+              <Link href="/dynamic-website-development" className="hover:text-[#C9F600] transition-colors duration-200 block">
+                Websites + Custom Admin Panel
               </Link>
             </li>
             <li>
@@ -287,8 +212,28 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/dynamic-website-development" className="hover:text-[#C9F600] transition-colors duration-200 block">
-                Dynamic Web Applications
+              <Link href="/travel-website-development" className="hover:text-[#C9F600] transition-colors duration-200 block">
+                Travel &amp; Tour Websites
+              </Link>
+            </li>
+            <li>
+              <Link href="/enterprise-web-solutions" className="hover:text-[#C9F600] transition-colors duration-200 block">
+                Enterprise Web Solutions
+              </Link>
+            </li>
+            <li>
+              <Link href="/web-design-services" className="hover:text-[#C9F600] transition-colors duration-200 block">
+                Website Design Services
+              </Link>
+            </li>
+            <li>
+              <Link href="/ecommerce-website-development" className="hover:text-[#C9F600] transition-colors duration-200 block">
+                E-commerce Web Development
+              </Link>
+            </li>
+            <li>
+              <Link href="/custom-software-development" className="hover:text-[#C9F600] transition-colors duration-200 block">
+                Custom Software Development
               </Link>
             </li>
             <li>
@@ -510,7 +455,7 @@ export default function Footer() {
       {/* Editorial Overview */}
       <div className="max-w-7xl mx-auto px-6 pt-10 pb-4 text-xs sm:text-sm text-[#FFFFFF]/80 leading-relaxed border-b border-[#FFFFFF]/15">
         <p className="max-w-5xl">
-          Joy Digital is a web development and SEO agency headquartered in Madurai, Tamil Nadu, India. We build fast, mobile-friendly static, dynamic and e-commerce websites, and help businesses in India, the USA, the UK and the UAE get found on Google and turn visitors into enquiries. Contact us on WhatsApp at +91 90800 26133.
+          Joy Digital is a custom website development company headquartered in Madurai, Tamil Nadu, India. We build fast, mobile-friendly static, dynamic (with custom Admin Panels), and e-commerce websites for businesses in India, the USA, the UK, and the UAE. Contact us on WhatsApp at +91 90800 26133.
         </p>
       </div>
 

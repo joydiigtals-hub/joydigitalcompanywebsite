@@ -295,6 +295,7 @@ export default function PortfolioClient() {
                                 src={item.src}
                                 alt={item.title}
                                 fill
+                                loading="lazy"
                                 unoptimized
                                 sizes="(max-width: 768px) 50vw, 25vw"
                                 className="object-cover"

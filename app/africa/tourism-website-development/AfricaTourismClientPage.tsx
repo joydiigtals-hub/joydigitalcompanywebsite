@@ -480,7 +480,7 @@ export default function AfricaTourismClientPage() {
               <div className="relative w-full rounded-3xl overflow-hidden shadow-2xl border border-white/[0.18] bg-slate-900 group">
                 <div className="relative h-[380px] sm:h-[440px] w-full">
                   <Image
-                    src="/assets/images/african-safari-hero.png"
+                    src="/assets/images/african-safari-hero.webp"
                     alt="African Safari Tourism Website Development Preview"
                     fill
                     priority

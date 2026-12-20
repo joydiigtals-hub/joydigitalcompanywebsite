@@ -3,13 +3,12 @@ import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/siteConfig";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import StickyWidgets from "@/components/ui/StickyWidgets";
-import { getPostBySlug, getAllPosts, BlogPost } from "@/lib/blog";
+import { getPostBySlug, getAllPosts, getPublishedPostSummaries, BlogPostSummary } from "@/lib/blog";
 import { notFound } from "next/navigation";
 import { marked } from "marked";
 import BlogArticleContainer from "@/components/sections/BlogArticleContainer";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -94,14 +93,14 @@ export default async function BlogPostPage({ params }: PageProps) {
   rawHtml = rawHtml.replace(/<\/table>/gi, '</table></div>');
   const htmlContent = rawHtml;
 
-  // Retrieve all posts for related selection
-  const allPosts = await getAllPosts();
-  let relatedPosts: BlogPost[] = [];
+  // Retrieve lightweight post summaries for related selection (strips heavy markdown content)
+  const allPosts = await getPublishedPostSummaries();
+  let relatedPosts: BlogPostSummary[] = [];
 
   if (post.manualRelatedSlugs && post.manualRelatedSlugs.length > 0) {
     const manualMatches = post.manualRelatedSlugs
       .map((s) => allPosts.find((p) => p.slug === s))
-      .filter((p): p is BlogPost => Boolean(p) && Boolean(p?.slug && p.slug !== resolvedParams.slug));
+      .filter((p): p is BlogPostSummary => Boolean(p) && Boolean(p?.slug && p.slug !== resolvedParams.slug));
     relatedPosts = manualMatches;
   }
 
@@ -143,7 +142,6 @@ export default async function BlogPostPage({ params }: PageProps) {
 
       </main>
       <Footer />
-      <StickyWidgets />
     </>
   );
 }

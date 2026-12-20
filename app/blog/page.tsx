@@ -2,14 +2,13 @@ import React from "react";
 import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import StickyWidgets from "@/components/ui/StickyWidgets";
-import { getAllPosts } from "@/lib/blog";
+import { getPublishedPostSummaries } from "@/lib/blog";
 import StrongCTA from "@/components/StrongCTA";
 import BlogListingContainer from "@/components/sections/BlogListingContainer";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildPageGraphSchema } from "@/lib/seo/schema";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Agency Growth Blog | Marketing & SEO Tips",
@@ -28,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 export default async function BlogIndexPage() {
-  const posts = await getAllPosts();
+  const posts = await getPublishedPostSummaries();
 
   const blogSchema = buildPageGraphSchema({
     url: "https://www.joydigital.in/blog",
@@ -75,7 +74,6 @@ export default async function BlogIndexPage() {
 
       </main>
       <Footer />
-      <StickyWidgets />
     </>
   );
 }

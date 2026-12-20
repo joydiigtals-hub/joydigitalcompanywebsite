@@ -5,13 +5,12 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import StickyWidgets from "@/components/ui/StickyWidgets";
 import StrongCTA from "@/components/StrongCTA";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildPageGraphSchema } from "@/lib/seo/schema";
-import { getAllCategories, getPostsByCategory } from "@/lib/blog";
+import { getAllCategories, getPostSummariesByCategory } from "@/lib/blog";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 interface PageProps {
   params: Promise<{ category: string }>;
@@ -26,7 +25,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const resolvedParams = await params;
-  const result = await getPostsByCategory(resolvedParams.category);
+  const result = await getPostSummariesByCategory(resolvedParams.category);
   if (!result) return {};
 
   const title = `${result.name} Insights & Strategy`;
@@ -65,7 +64,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function BlogCategoryPage({ params }: PageProps) {
   const resolvedParams = await params;
-  const result = await getPostsByCategory(resolvedParams.category);
+  const result = await getPostSummariesByCategory(resolvedParams.category);
 
   if (!result) {
     notFound();
@@ -147,7 +146,7 @@ export default async function BlogCategoryPage({ params }: PageProps) {
                     <div>
                       <div className="relative aspect-16/9 overflow-hidden bg-slate-100">
                         <Image
-                          src={post.image || getThumbnail(post.category)}
+                          src={post.cardImage || post.image || getThumbnail(post.category)}
                           alt={`${post.title} preview`}
                           fill
                           sizes="(max-width: 768px) 100vw, 33vw"
@@ -208,7 +207,6 @@ export default async function BlogCategoryPage({ params }: PageProps) {
         <StrongCTA location="blog category page" />
       </main>
       <Footer />
-      <StickyWidgets />
     </>
   );
 }

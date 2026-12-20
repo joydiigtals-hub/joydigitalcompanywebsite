@@ -152,7 +152,7 @@ export default function AboutPage() {
             <div className="bg-[#260B5E] border border-[#FFFFFF]/20 rounded-3xl p-8 sm:p-12 shadow-sm flex flex-col items-center text-[#FFFFFF]">
               <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-4 border-[#C9F600]/40 shadow-md mb-4 group">
                 <Image
-                  src="/assets/images/founder.jpg"
+                  src="/assets/images/founder.webp"
                   alt="Saravanan L - Founder & Director of Joy Digital"
                   title="Saravanan L - Founder & Director"
                   fill

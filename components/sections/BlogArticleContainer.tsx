@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import ViewCounter from "@/components/ui/ViewCounter";
 import BlogShareButtons from "@/components/ui/BlogShareButtons";
-import { BlogPost } from "@/lib/blog";
+import { BlogPost, BlogPostSummary } from "@/lib/blog";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildPageGraphSchema } from "@/lib/seo/schema";
 import { SITE_URL } from "@/lib/siteConfig";
@@ -13,7 +13,7 @@ import { SITE_URL } from "@/lib/siteConfig";
 interface BlogArticleContainerProps {
   post: BlogPost;
   htmlContent: string;
-  relatedPosts: BlogPost[];
+  relatedPosts: BlogPostSummary[];
   slug: string;
 }
 
@@ -28,6 +28,38 @@ export default function BlogArticleContainer({ post, htmlContent, relatedPosts, 
   const [activeId, setActiveId] = useState("");
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(null);
+
+  // Match article CTAs to reader intent (Tours/Travel vs SEO vs General Business)
+  const topicText = `${post.category || ""} ${post.title || ""} ${(post.tags || []).join(" ")}`.toLowerCase();
+  const isTravelPost = /\b(tour|travel|safari|resort|hotel|itinerary|booking|voyage|dmc|tourism)\b/.test(topicText);
+  const isSeoPost = !isTravelPost && /\b(seo|google maps|gbp|ranking|local seo|keyword|search|organic|core web vitals)\b/.test(topicText);
+
+  const ctaConfig = isTravelPost
+    ? {
+        badge: "For Tour Operators & Travel Agencies",
+        heading: "Want a Travel Website With an Admin Panel You Control?",
+        body: "Update tour packages, itineraries, pricing, and SEO yourself—no developer needed. Built to rank on Google and capture direct WhatsApp enquiries.",
+        primaryHref: "/tour-operator-website-development",
+        primaryLabel: "See Tour Operator Websites",
+        waText: `Hi Joy Digital, I was reading "${post.title}" and want a travel website with an admin panel.`,
+      }
+    : isSeoPost
+      ? {
+          badge: "Free SEO Check",
+          heading: "Want More Enquiries From Google?",
+          body: "We review your pages, speed, and Google visibility so you know exactly what to fix to bring steady enquiries from India and abroad.",
+          primaryHref: "/free-website-audit",
+          primaryLabel: "Get a Free SEO Audit",
+          waText: `Hi Joy Digital, I was reading "${post.title}" and want help ranking my website on Google.`,
+        }
+      : {
+          badge: "Website + Admin Panel",
+          heading: "Need a Website That Brings Real Enquiries?",
+          body: "Fast, mobile-friendly business websites with an easy admin panel so you can update content and SEO yourself—built for WhatsApp and form enquiries.",
+          primaryHref: "/contact",
+          primaryLabel: "Get a Free Quote",
+          waText: `Hi Joy Digital, I was reading "${post.title}" and want to get a quote for a website.`,
+        };
 
   // Mappings for related post thumbnails
   const getThumbnail = (category: string) => {
@@ -333,27 +365,27 @@ export default function BlogArticleContainer({ post, htmlContent, relatedPosts, 
             <div className="mt-8 p-5 bg-gradient-to-br from-slate-900 to-purple-950 text-white rounded-2xl shadow-md border border-purple-500/25">
               <div className="flex items-center gap-2 mb-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-[10px] uppercase font-black tracking-widest text-emerald-400">Ready to Consult</span>
+                <span className="text-[10px] uppercase font-black tracking-widest text-emerald-400">{ctaConfig.badge}</span>
               </div>
               <h4 className="text-xs font-black leading-snug mb-1.5 text-white">
-                Want a Website That Generates Real Inbound Leads?
+                {ctaConfig.heading}
               </h4>
               <p className="text-[11px] text-slate-300 leading-relaxed mb-4 font-medium">
-                Custom sub-second Next.js web systems built with built-in Google &amp; AI Search (GEO) rankings.
+                {ctaConfig.body}
               </p>
               <a
-                href={`https://wa.me/919080026133?text=${encodeURIComponent(`Hi Joy Digital, I was reading "${post.title}" and would like to discuss building a high-converting website.`)}`}
+                href={`https://wa.me/919080026133?text=${encodeURIComponent(ctaConfig.waText)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full py-2.5 px-3 bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs rounded-xl flex items-center justify-center gap-2 shadow-md transition-all hover:scale-[1.02] mb-2"
               >
-                <i className="fa-brands fa-whatsapp text-sm" /> Chat on WhatsApp
+                <i className="fa-brands fa-whatsapp text-sm" /> WhatsApp Us
               </a>
               <Link
-                href="/free-website-audit"
+                href={ctaConfig.primaryHref}
                 className="w-full py-2 px-3 bg-white/10 hover:bg-white/20 text-white font-bold text-[11px] rounded-xl flex items-center justify-center gap-1.5 transition-all text-center border border-white/10"
               >
-                <i className="fa-solid fa-gauge-high text-[10px] text-purple-300" /> Free Performance Audit
+                <i className="fa-solid fa-arrow-right text-[10px] text-purple-300" /> {ctaConfig.primaryLabel}
               </Link>
             </div>
           </aside>
@@ -381,60 +413,58 @@ export default function BlogArticleContainer({ post, htmlContent, relatedPosts, 
               <>
                 <div dangerouslySetInnerHTML={{ __html: beforeHtml }} />
 
-                {/* High-Converting Mid-Article Conversion Callout Box */}
+                {/* Contextual Mid-Article Conversion Callout Box */}
                 <div className="my-10 p-5 sm:p-8 bg-gradient-to-br from-slate-950 via-slate-900 to-purple-950 text-white rounded-2xl sm:rounded-3xl border border-purple-500/30 shadow-xl relative overflow-hidden not-prose select-none min-w-0">
                   <div className="absolute top-0 right-0 -mr-16 -mt-16 w-48 h-48 bg-primary/20 rounded-full blur-3xl pointer-events-none" />
                   <div className="relative z-10">
                     <div className="flex flex-wrap items-center gap-2 mb-3">
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                        Turn Search Traffic into Inbound Leads
+                        {ctaConfig.badge}
                       </span>
-                      <span className="text-[10px] text-slate-400 font-bold hidden sm:inline">&bull; Joy Digital Growth Architecture</span>
                     </div>
 
                     <h3 className="text-lg sm:text-2xl font-black text-white tracking-tight leading-snug mb-2.5">
-                      Need a Website That Converts Visitors into Direct Paying Clients?
+                      {ctaConfig.heading}
                     </h3>
 
                     <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-medium mb-6 max-w-2xl">
-                      Most websites fail to generate sales because they are slow and lack conversion funnels. 
-                      <strong className="text-white font-bold"> Joy Digital</strong> builds custom, sub-second Next.js web applications with 95+ PageSpeed, built-in SEO, and frictionless 1-click WhatsApp lead captures.
+                      {ctaConfig.body}
                     </p>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 text-xs text-slate-200 font-semibold">
                       <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl p-2.5">
-                        <i className="fa-solid fa-bolt text-yellow-400 text-sm" />
-                        <span>Sub-second Load (&lt;800ms)</span>
+                        <i className="fa-solid fa-sliders text-yellow-400 text-sm" />
+                        <span>Easy Admin Panel Control</span>
                       </div>
                       <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl p-2.5">
                         <i className="fa-solid fa-comments text-emerald-400 text-sm" />
-                        <span>1-Click WhatsApp Funnel</span>
+                        <span>Direct WhatsApp Enquiries</span>
                       </div>
                       <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl p-2.5">
                         <i className="fa-solid fa-chart-line text-purple-400 text-sm" />
-                        <span>Built-in Google &amp; GEO Rank</span>
+                        <span>Built to Rank on Google</span>
                       </div>
                     </div>
 
                     <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                      <Link
+                        href={ctaConfig.primaryHref}
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs sm:text-sm shadow-lg shadow-emerald-500/20 hover:scale-[1.02] transition-all text-center"
+                      >
+                        <span>{ctaConfig.primaryLabel}</span>
+                        <i className="fa-solid fa-arrow-right text-xs" />
+                      </Link>
+
                       <a
-                        href={`https://wa.me/919080026133?text=${encodeURIComponent(`Hi Joy Digital, I was reading your article "${post.title}" and would like to consult on my website project.`)}`}
+                        href={`https://wa.me/919080026133?text=${encodeURIComponent(ctaConfig.waText)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs sm:text-sm shadow-lg shadow-emerald-500/20 hover:scale-[1.02] transition-all"
+                        className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm border border-white/15 transition-all"
                       >
-                        <i className="fa-brands fa-whatsapp text-base" />
-                        <span>Chat on WhatsApp (Instant Reply)</span>
+                        <i className="fa-brands fa-whatsapp text-base text-emerald-400" />
+                        <span>WhatsApp Us</span>
                       </a>
-
-                      <Link
-                        href="/free-website-audit"
-                        className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm border border-white/15 transition-all text-center"
-                      >
-                        <i className="fa-solid fa-magnifying-glass-chart text-xs text-purple-300" />
-                        <span>Get Free 20-Point Audit</span>
-                      </Link>
                     </div>
                   </div>
                 </div>
@@ -567,7 +597,7 @@ export default function BlogArticleContainer({ post, htmlContent, relatedPosts, 
               <div className="w-14 h-14 rounded-full bg-primary/10 border border-primary-light/20 text-primary font-black text-xl flex items-center justify-center overflow-hidden shrink-0">
                 {post.authorImage && (post.authorImage.startsWith("/") || post.authorImage.startsWith("http")) ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={post.authorImage} alt={post.authorName || post.author} width={56} height={56} className="w-full h-full object-cover" />
+                  <img src={post.authorImage} alt={post.authorName || post.author} width={56} height={56} loading="lazy" className="w-full h-full object-cover" />
                 ) : (
                   (post.authorName || post.author || "J").charAt(0)
                 )}
@@ -605,38 +635,33 @@ export default function BlogArticleContainer({ post, htmlContent, relatedPosts, 
         <div className="relative z-10 max-w-2xl mx-auto">
           <span className="bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-black tracking-widest px-3.5 py-1 rounded-full uppercase mb-4 inline-flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            Direct Founder Consultation
+            {ctaConfig.badge}
           </span>
           <h3 className="text-2xl sm:text-3xl font-black mb-4 tracking-tight leading-snug">
-            Ready to Build a Website That Actually Brings High-Ticket Clients?
+            {ctaConfig.heading}
           </h3>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-medium mb-8">
-            Don&apos;t let another month pass with zero organic inquiries. Talk directly with Joy Digital to engineer a sub-second Next.js platform optimized for Google Page 1 and Generative AI search.
+            {ctaConfig.body}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <a
-              href={`https://wa.me/919080026133?text=${encodeURIComponent(`Hello Saravanan (Joy Digital), I was reading your blog "${post.title}" and want to discuss a new website project.`)}`}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href={ctaConfig.primaryHref}
               className="bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg shadow-emerald-500/25 transition-all hover:scale-[1.025] flex items-center gap-2"
             >
-              <i className="fa-brands fa-whatsapp text-base" /> Chat on WhatsApp Directly
+              <span>{ctaConfig.primaryLabel}</span>
+              <i className="fa-solid fa-arrow-right text-xs" />
+            </Link>
+            <a
+              href={`https://wa.me/919080026133?text=${encodeURIComponent(ctaConfig.waText)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-white/10 hover:bg-white/15 text-white font-bold text-xs sm:text-sm px-6 py-3.5 rounded-xl border border-white/15 transition-all flex items-center gap-2"
+            >
+              <i className="fa-brands fa-whatsapp text-base text-emerald-400" /> WhatsApp Us
             </a>
-            <Link
-              href="/free-website-audit"
-              className="bg-primary hover:bg-[#6D28D9] text-white font-bold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-md transition-all hover:scale-[1.025] flex items-center gap-2"
-            >
-              <i className="fa-solid fa-gauge-high text-xs text-purple-200" /> Get Free 20-Point Audit
-            </Link>
-            <Link
-              href="/contact"
-              className="bg-white/10 hover:bg-white/15 text-white font-bold text-xs sm:text-sm px-5 py-3.5 rounded-xl border border-white/15 transition-all"
-            >
-              Request Custom Quote
-            </Link>
           </div>
           <div className="mt-6 flex items-center justify-center gap-6 text-[11px] text-slate-400 font-semibold">
-            <span className="flex items-center gap-1.5"><i className="fa-solid fa-check text-emerald-400 text-xs" /> Response within 2 hours</span>
+            <span className="flex items-center gap-1.5"><i className="fa-solid fa-check text-emerald-400 text-xs" /> Reply within 1 business day</span>
             <span className="flex items-center gap-1.5"><i className="fa-solid fa-check text-emerald-400 text-xs" /> No pushy sales pitch</span>
           </div>
         </div>

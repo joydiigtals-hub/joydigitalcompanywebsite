@@ -56,12 +56,17 @@ export default function GoogleAnalytics() {
             function gtag(){dataLayer.push(arguments);}
             window.gtag = gtag;
 
-            // Default Consent Mode v2 Configuration
+            // Consent Mode v2: measure analytics by default (respect saved decline) while keeping ads denied until accepted
+            var savedConsent = null;
+            try {
+              savedConsent = window.localStorage.getItem('joydigital_cookie_consent');
+            } catch (e) {}
+
             gtag('consent', 'default', {
-              'ad_storage': 'denied',
-              'ad_user_data': 'denied',
-              'ad_personalization': 'denied',
-              'analytics_storage': 'denied'
+              'ad_storage': savedConsent === 'granted' ? 'granted' : 'denied',
+              'ad_user_data': savedConsent === 'granted' ? 'granted' : 'denied',
+              'ad_personalization': savedConsent === 'granted' ? 'granted' : 'denied',
+              'analytics_storage': savedConsent === 'denied' ? 'denied' : 'granted'
             });
 
             gtag('js', new Date());

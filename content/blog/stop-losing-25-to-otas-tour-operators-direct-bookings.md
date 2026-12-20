@@ -5,7 +5,7 @@ date: '2026-10-08'
 lastUpdatedDate: '2026-10-08'
 category: "Web Development"
 author: "Saravanan"
-image: "/assets/images/blog/travel-direct-booking.png"
+image: "/assets/images/blog/travel-direct-booking.webp"
 imageAlt: "Tour Operators Direct Booking Platform vs OTAs"
 imageCaption: "Stop losing 20% to 30% margins to third-party travel aggregators with a dedicated direct booking platform."
 tags:
@@ -49,10 +49,10 @@ faqs:
     answer: "Yes. By utilizing semantic schema markups (Trip, TouristAttraction, Offer) and sub-second Core Web Vitals, tour itineraries get directly cited in ChatGPT, Perplexity, and Google AI Overviews, sending travelers straight to your direct checkout."
 ogTitle: "Stop Losing 25% to OTAs: How Tour Operators Can Double Profits"
 ogDescription: "Why give away $25,000+ yearly in OTA commissions? Discover how custom Next.js booking engines help tour operators capture direct bookings and double profits."
-ogImage: "/assets/images/blog/travel-direct-booking.png"
+ogImage: "/assets/images/blog/travel-direct-booking.webp"
 twitterTitle: "Stop Losing 25% to OTAs: Tour Operator Direct Bookings Guide"
 twitterDescription: "Discover how tour operators can stop losing 25% commission to OTAs and double profits with direct booking engines."
-twitterImage: "/assets/images/blog/travel-direct-booking.png"
+twitterImage: "/assets/images/blog/travel-direct-booking.webp"
 status: Published
 seoScore: 98
 ---

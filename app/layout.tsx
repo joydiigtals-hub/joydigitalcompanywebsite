@@ -6,9 +6,7 @@ import AnalyticsTracker from "@/components/AnalyticsTracker";
 import ClarityTracker from "@/components/ClarityTracker";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 
-import GoogleTranslateLoader from "@/components/GoogleTranslateLoader";
 import ClientWidgets from "@/components/ui/ClientWidgets";
-import StickyMobileCTA from "@/components/ui/StickyMobileCTA";
 import CookieConsent from "@/components/ui/CookieConsent";
 import { getRootOrganizationSchema } from "@/lib/seo/schema";
 import "./globals.css";
@@ -67,13 +65,6 @@ export const metadata: Metadata = {
     description: "Fast, SEO-ready websites that bring organic enquiries. Joy Digital offers web development + SEO for businesses in India, USA, UK & UAE. Get a free audit.",
     images: [
       {
-        url: "https://www.joydigital.in/assets/images/hero-banner.png",
-        width: 1024,
-        height: 1024,
-        type: "image/png",
-        alt: "Joy Digital - Web Development & SEO Agency",
-      },
-      {
         url: "https://www.joydigital.in/assets/images/hero-banner.webp",
         width: 1200,
         height: 630,
@@ -88,7 +79,7 @@ export const metadata: Metadata = {
     creator: "@joydigital",
     title: "Web Development & SEO Company – Get More Leads | Joy Digital",
     description: "Fast, SEO-ready websites that bring organic enquiries. Joy Digital offers web development + SEO for businesses in India, USA, UK & UAE. Get a free audit.",
-    images: ["https://www.joydigital.in/assets/images/hero-banner.png"],
+    images: ["https://www.joydigital.in/assets/images/hero-banner.webp"],
   },
 };
 
@@ -130,10 +121,8 @@ export default function RootLayout({
         <GoogleAnalytics />
         <AnalyticsTracker />
         <ClarityTracker />
-        <GoogleTranslateLoader />
         {children}
         <ClientWidgets />
-        <StickyMobileCTA />
         <CookieConsent />
       </body>
     </html>

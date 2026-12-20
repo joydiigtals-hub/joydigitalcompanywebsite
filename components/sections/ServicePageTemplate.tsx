@@ -81,7 +81,7 @@ interface ServicePageTemplateProps {
   crossLinks: { href: string; label: string }[];
   canonicalUrl?: string;
   heroCtaText?: string;
-  relatedBlogPosts?: BlogPost[];
+  relatedBlogPosts?: import("@/lib/blog").BlogPostSummary[];
   customLeadForm?: React.ReactNode;
   heroActions?: React.ReactNode;
   customCtaBanner?: React.ReactNode;
@@ -545,6 +545,7 @@ export default function ServicePageTemplate({
                           src={post.image || "/assets/images/hero-banner.webp"}
                           alt={post.imageAlt || post.title}
                           fill
+                          loading="lazy"
                           sizes="(max-width: 768px) 100vw, 33vw"
                           className="object-cover transition-transform duration-500 group-hover:scale-105"
                           unoptimized

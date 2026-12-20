@@ -125,6 +125,7 @@ export default function ChennaiClientProofCard() {
                 src="/assets/images/portfolio/you-and-me-voyage-1.webp"
                 alt="You & Me Voyage Chennai client website engineered by Joy Digital"
                 fill
+                loading="lazy"
                 sizes="(max-width: 1024px) 100vw, 420px"
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
               />

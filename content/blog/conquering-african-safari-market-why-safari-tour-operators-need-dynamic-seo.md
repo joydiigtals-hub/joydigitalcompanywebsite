@@ -6,7 +6,7 @@ date: '2026-09-13'
 lastUpdatedDate: '2026-09-13'
 category: 'Travel & Web Development'
 author: Saravanan
-image: "/assets/images/blog/travel-website-features-hero.png"
+image: "/assets/images/blog/travel-website-features-hero.webp"
 imageAlt: 'Conquering the African Safari Market: Why Safari Tour Operators Desperately Need Dynamic SEO'
 imageCaption: ''
 tags:
@@ -49,11 +49,11 @@ faqs:
 ogTitle: 'Conquering the African Safari Market: Why Safari Tour Operators Desperately Need Dynamic SEO'
 ogDescription: >-
   Discover how African safari tour operators and DMCs in Tanzania, Kenya, and South Africa can capture high-paying international travelers with Dynamic SEO.
-ogImage: "/assets/images/blog/travel-website-features-hero.png"
+ogImage: "/assets/images/blog/travel-website-features-hero.webp"
 twitterTitle: 'Conquering the African Safari Market: Why Safari Tour Operators Desperately Need Dynamic SEO'
 twitterDescription: >-
   Discover how African safari tour operators and DMCs in Tanzania, Kenya, and South Africa can capture high-paying international travelers with Dynamic SEO.
-twitterImage: "/assets/images/blog/travel-website-features-hero.png"
+twitterImage: "/assets/images/blog/travel-website-features-hero.webp"
 status: Published
 ---
 

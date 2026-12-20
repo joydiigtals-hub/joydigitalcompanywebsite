@@ -6,7 +6,7 @@ date: '2026-11-16'
 lastUpdatedDate: '2026-11-16'
 category: SEO
 author: Saravanan L
-image: "/assets/images/blog/travel-direct-booking.png"
+image: "/assets/images/blog/travel-direct-booking.webp"
 imageAlt: 'Travel Agency Direct Booking Strategy Guide 2026'
 imageCaption: 'Comprehensive digital strategy for tour operators to generate direct bookings and bypass high OTA commissions'
 tags:
@@ -67,11 +67,11 @@ faqs:
 ogTitle: 'How Travel Agencies Can Get More Direct Bookings in 2026: Website, SEO & Marketing Guide'
 ogDescription: >-
   Stop losing 20-25% margin to OTAs. Learn how travel agencies can capture direct bookings in 2026 through modern websites, destination SEO, and WhatsApp funnels.
-ogImage: "/assets/images/blog/travel-direct-booking.png"
+ogImage: "/assets/images/blog/travel-direct-booking.webp"
 twitterTitle: 'How Travel Agencies Can Get More Direct Bookings in 2026 | Joy Digital'
 twitterDescription: >-
   Comprehensive 2026 digital roadmap for tour operators and travel agencies to increase direct website bookings and bypass high OTA fees.
-twitterImage: "/assets/images/blog/travel-direct-booking.png"
+twitterImage: "/assets/images/blog/travel-direct-booking.webp"
 status: Published
 seoScore: 98
 ---
@@ -80,7 +80,7 @@ The travel landscape has reached an inflection point in 2026. Travellers no long
 
 Yet, hundreds of tour operators and travel agencies remain trapped in a devastating economic cycle: **surrendering 18% to 28% of their gross revenue to Online Travel Agencies (OTAs)** such as Booking.com, Viator, Expedia, and MakeMyTrip.
 
-![Travel Agency Direct Booking Strategy Guide 2026](/assets/images/blog/travel-direct-booking.png)
+![Travel Agency Direct Booking Strategy Guide 2026](/assets/images/blog/travel-direct-booking.webp)
 
 When you rely entirely on third-party aggregators:
 * You sacrifice your healthiest profit margins to commission fees.
@@ -115,7 +115,7 @@ Your website is your global flagship storefront. If your website takes more than
 
 Modern travelers expect lightning-fast browsing, intuitive destination exploration, and transparent itinerary details.
 
-![Essential Travel Website Features for Tour Operators](/assets/images/blog/travel-website-features-hero.png)
+![Essential Travel Website Features for Tour Operators](/assets/images/blog/travel-website-features-hero.webp)
 
 ### Critical Features Every 2026 Travel Website Must Have:
 

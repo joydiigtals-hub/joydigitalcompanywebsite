@@ -203,7 +203,7 @@ export function getPersonEntity() {
     "jobTitle": "Technical Web Specialist & Founder",
     "worksFor": { "@id": ORGANIZATION_ID },
     "url": `${SITE_URL}/author/saravanan`,
-    "image": `${SITE_URL}/assets/images/founder.jpg`,
+    "image": `${SITE_URL}/assets/images/founder.webp`,
     "sameAs": [
       "https://www.linkedin.com/in/saravanan-l-34a861154/"
     ],

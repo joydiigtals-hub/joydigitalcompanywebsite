@@ -5,7 +5,7 @@ date: '2026-10-10'
 lastUpdatedDate: '2026-10-10'
 category: "Web Development"
 author: "Saravanan"
-image: "/assets/images/blog/travel-direct-booking.png"
+image: "/assets/images/blog/travel-direct-booking.webp"
 imageAlt: "Why Is Your Travel Website Not Generating Enquiries"
 imageCaption: "Actionable checklist to diagnose and fix low enquiry rates on travel and tour operator websites."
 tags:
@@ -54,10 +54,10 @@ faqs:
     answer: "Set up Google Analytics 4 (GA4) with custom event tracking for package views, itinerary downloads, form clicks, and WhatsApp button taps. Heatmap tools and funnel reports reveal exactly which pages cause visitors to drop off."
 ogTitle: "Why Is Your Travel Website Not Generating Enquiries? | Joy Digital"
 ogDescription: "Getting visitors but no leads? Discover the 7 common reasons your travel website is not generating enquiries and practical solutions to turn traffic into bookings."
-ogImage: "/assets/images/blog/travel-direct-booking.png"
+ogImage: "/assets/images/blog/travel-direct-booking.webp"
 twitterTitle: "Why Is Your Travel Website Not Generating Enquiries? | Joy Digital"
 twitterDescription: "Getting visitors but no leads? Discover the 7 common reasons your travel website is not generating enquiries and practical solutions to turn traffic into bookings."
-twitterImage: "/assets/images/blog/travel-direct-booking.png"
+twitterImage: "/assets/images/blog/travel-direct-booking.webp"
 status: Published
 seoScore: 98
 ---

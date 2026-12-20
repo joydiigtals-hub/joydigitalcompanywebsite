@@ -36,8 +36,8 @@ interface ModernHeroSectionProps {
 const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "joydiigtals@gmail.com";
 const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919080026133";
 
-const defaultHeroMainWords = ["Website", "Development", "&", "SEO", "That", "Brings", "You"];
-const defaultHeroGradientWords = ["Customers,", "Not", "Just", "Traffic"];
+const defaultHeroMainWords = ["Custom", "Websites", "&", "Admin", "Panels", "Built", "to", "Bring", "You"];
+const defaultHeroGradientWords = ["More", "Customers"];
 
 // Framer Motion Variants for Staggered Orchestration (Optimized for Mobile Speed)
 export default function ModernHeroSection({
@@ -54,16 +54,16 @@ export default function ModernHeroSection({
   const countryLower = (country || "").toLowerCase();
   const localizedData = COUNTRY_LANDING_DATA[countryLower];
 
-  const currentBadge = badge || localizedData?.hero.badge || "Custom Websites & SEO-Friendly Solutions";
+  const currentBadge = badge || localizedData?.hero.badge || "Custom Websites & Admin Panels";
   const heroMainWords = titleWordsMain || localizedData?.hero.headingWordsMain || defaultHeroMainWords;
   const heroGradientWords = titleWordsGradient || localizedData?.hero.headingWordsGradient || defaultHeroGradientWords;
-  const currentSubtitle = subtitle || localizedData?.hero.subtitle || "We build custom, mobile-friendly websites that help businesses showcase their services, reach more customers through web development and SEO, and generate enquiries. From business websites to specialized travel platforms, our solutions are designed around your goals.";
+  const currentSubtitle = subtitle || localizedData?.hero.subtitle || "We design and build fast, mobile-friendly business websites with custom admin panels—so you can easily manage pages, packages, and enquiries yourself without technical hassle.";
   const currentBulletPoints = bulletPoints || localizedData?.hero.bulletPoints || [
-    "Custom websites tailored to your business needs",
-    "Mobile-friendly design and performance-focused development",
-    "SEO-friendly structure and clear enquiry pathways",
+    "Custom Next.js websites tailored around your business goals",
+    "Built-in Admin Panel to update packages, content & leads anytime",
+    "SEO-ready structure & direct WhatsApp enquiry integration",
   ];
-  const currentTrustText = trustText || localizedData?.hero.trustText || "Web development and SEO from Madurai, India, for businesses in India, the USA, the UK and the UAE.";
+  const currentTrustText = trustText || localizedData?.hero.trustText || "Built in Madurai, India — trusted by growing businesses like You & Me Voyage (Chennai) and clients worldwide.";
 
   // Form State
   const [formData, setFormData] = useState({
@@ -230,11 +230,11 @@ export default function ModernHeroSection({
 
   const handleExploreCaseStudies = (e: React.MouseEvent) => {
     e.preventDefault();
-    const target = document.getElementById("case-studies");
+    const target = document.getElementById("featured-work") || document.getElementById("case-studies");
     if (target) {
       target.scrollIntoView({ behavior: "smooth" });
     } else {
-      router.push("/case-studies");
+      router.push("/portfolio");
     }
   };
 
@@ -331,13 +331,13 @@ export default function ModernHeroSection({
               <div className="mb-5">
                 <div className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-[#C9F600] bg-[#C9F600]/10 border border-[#C9F600]/30 px-2.5 py-0.5 rounded-full mb-2">
                   <Clock className="w-3 h-3 text-[#C9F600]" />
-                  <span>Free Project Review</span>
+                  <span>Free Quote</span>
                 </div>
                 <h2 className="text-xl font-extrabold text-[#FFFFFF] tracking-tight">
-                  Request a Free Project Consultation &amp; Audit
+                  Get a Custom Website &amp; Admin Panel Quote
                 </h2>
                 <p className="text-xs text-[#FFFFFF]/80 mt-1.5 leading-relaxed font-normal">
-                  Share your project requirements or existing website to receive actionable recommendations and a transparent proposal.
+                  Tell us about your business or existing site to get a live demo walkthrough and transparent website proposal.
                 </p>
               </div>
 
@@ -508,7 +508,7 @@ export default function ModernHeroSection({
                       </>
                     ) : (
                       <>
-                        <span>Get a Free Website Audit</span>
+                        <span>Get a Free Quote</span>
                         <ArrowRight className="w-4 h-4 text-[#3B1580] group-hover:translate-x-1 transition-transform duration-300" />
                       </>
                     )}
@@ -523,7 +523,7 @@ export default function ModernHeroSection({
                       aria-label="Chat on WhatsApp"
                     >
                       <i className="fa-brands fa-whatsapp text-sm text-[#3B1580]" />
-                      <span>WhatsApp</span>
+                      <span>WhatsApp Us</span>
                     </a>
 
                     <a

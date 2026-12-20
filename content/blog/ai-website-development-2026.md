@@ -6,7 +6,7 @@ date: '2026-08-30'
 lastUpdatedDate: '2026-08-30'
 category: Web Development
 author: Saravanan
-image: "/assets/images/blog/ai-insurance-lead-qualification.png"
+image: "/assets/images/blog/ai-insurance-lead-qualification.webp"
 imageAlt: 'AI Website Development in 2026: How AI Is Changing Business Websites'
 imageCaption: ''
 tags:
@@ -64,11 +64,11 @@ faqs:
 ogTitle: 'AI Website Development in 2026: How AI Is Changing Business Websites'
 ogDescription: >-
   Discover how AI website development in 2026 is transforming business websites into intelligent sales assistants, lead qualification systems, and automated customer engines.
-ogImage: "/assets/images/blog/ai-insurance-lead-qualification.png"
+ogImage: "/assets/images/blog/ai-insurance-lead-qualification.webp"
 twitterTitle: 'AI Website Development in 2026: How AI Is Changing Business Websites'
 twitterDescription: >-
   Discover how AI website development in 2026 is transforming business websites into intelligent sales assistants, lead qualification systems, and automated customer engines.
-twitterImage: "/assets/images/blog/ai-insurance-lead-qualification.png"
+twitterImage: "/assets/images/blog/ai-insurance-lead-qualification.webp"
 status: Published
 seoScore: 95
 ---

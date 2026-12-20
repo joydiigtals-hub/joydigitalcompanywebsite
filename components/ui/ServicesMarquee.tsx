@@ -16,8 +16,8 @@ const SERVICES_ITEMS: MarqueeItem[] = [
     href: "/nextjs-development-agency",
   },
   {
-    title: "Global SEO & Organic Growth",
-    href: "/seo-services",
+    title: "Custom Admin Panel & CMS",
+    href: "/dynamic-website-development",
   },
   {
     title: "Minimalist UI/UX Designs",

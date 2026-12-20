@@ -6,7 +6,7 @@ date: '2026-09-13'
 lastUpdatedDate: '2026-09-13'
 category: 'Travel & Web Development'
 author: Saravanan
-image: "/assets/images/blog/travel-direct-booking.png"
+image: "/assets/images/blog/travel-direct-booking.webp"
 imageAlt: 'Beating the OTA Monopoly: A Tour Operator’s Guide to Organic Growth'
 imageCaption: ''
 tags:
@@ -49,11 +49,11 @@ faqs:
 ogTitle: 'Beating the OTA Monopoly: A Tour Operator’s Guide to Organic Growth'
 ogDescription: >-
   Learn how independent tour operators and DMCs can bypass OTA commissions and capture high-value international travelers organically.
-ogImage: "/assets/images/blog/travel-direct-booking.png"
+ogImage: "/assets/images/blog/travel-direct-booking.webp"
 twitterTitle: 'Beating the OTA Monopoly: A Tour Operator’s Guide to Organic Growth'
 twitterDescription: >-
   Learn how independent tour operators and DMCs can bypass OTA commissions and capture high-value international travelers organically.
-twitterImage: "/assets/images/blog/travel-direct-booking.png"
+twitterImage: "/assets/images/blog/travel-direct-booking.webp"
 status: Published
 ---
 

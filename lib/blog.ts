@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import { getDb } from "./mongodb";
+import { optimizeImageSrc } from "./imageUtils";
 
 const BLOG_DIR = path.join(process.cwd(), "content/blog");
 
@@ -24,6 +25,7 @@ export interface BlogPost {
   category: string;
   author: string;
   image?: string;
+  cardImage?: string;
   imageAlt?: string;
   imageCaption?: string;
   tags?: string[];
@@ -70,7 +72,23 @@ export interface BlogPost {
   status?: "Published" | "Draft" | "Scheduled" | "Archived";
   scheduledPublishDate?: string;
   seoScore?: number;
+  readingTimeMinutes?: number;
 }
+
+export type BlogPostSummary = Omit<
+  BlogPost,
+  | "content"
+  | "faqs"
+  | "internalLinks"
+  | "manualRelatedSlugs"
+  | "authorBio"
+  | "ogTitle"
+  | "ogDescription"
+  | "twitterTitle"
+  | "twitterDescription"
+> & {
+  content?: string;
+};
 
 // Helper to normalize parsed frontmatter data into BlogPost interface
 function normalizePostData(slug: string, data: any, content: string): BlogPost {
@@ -98,6 +116,12 @@ function normalizePostData(slug: string, data: any, content: string): BlogPost {
     manualRelatedSlugs = data.manualRelatedSlugs.split(",").map((s: string) => s.trim());
   }
 
+  const normalizedImage = optimizeImageSrc(data.image || "", 1200);
+  const normalizedCardImage = optimizeImageSrc(data.image || "", 600);
+  const normalizedOgImage = optimizeImageSrc(data.ogImage || data.image || "", 1200);
+  const normalizedTwitterImage = optimizeImageSrc(data.twitterImage || data.ogImage || data.image || "", 1200);
+  const normalizedAuthorImage = optimizeImageSrc(data.authorImage || "/assets/images/logo.webp", 200);
+
   return {
     slug,
     title: data.title || "Untitled",
@@ -106,7 +130,8 @@ function normalizePostData(slug: string, data: any, content: string): BlogPost {
     lastUpdatedDate: data.lastUpdatedDate || data.date || "",
     category: data.category || "General",
     author: data.author || data.authorName || "Saravanan L",
-    image: data.image || "",
+    image: normalizedImage,
+    cardImage: normalizedCardImage,
     imageAlt: data.imageAlt || data.title || "",
     imageCaption: data.imageCaption || "",
     tags,
@@ -130,21 +155,24 @@ function normalizePostData(slug: string, data: any, content: string): BlogPost {
     authorName: data.authorName || data.author || "Saravanan L",
     authorRole: data.authorRole || "Technical Web Specialist",
     authorBio: data.authorBio || "Digital marketing strategist and Next.js web developer focusing on search optimization and conversion rate growth.",
-    authorImage: data.authorImage || "/assets/images/logo.webp",
+    authorImage: normalizedAuthorImage,
     authorProfileUrl: data.authorProfileUrl || "https://www.joydigital.in/about",
 
     faqs,
 
     ogTitle: data.ogTitle || data.seoTitle || data.title || "",
     ogDescription: data.ogDescription || data.metaDescription || data.description || "",
-    ogImage: data.ogImage || data.image || "",
+    ogImage: normalizedOgImage,
     twitterTitle: data.twitterTitle || data.ogTitle || data.seoTitle || data.title || "",
     twitterDescription: data.twitterDescription || data.ogDescription || data.metaDescription || data.description || "",
-    twitterImage: data.twitterImage || data.ogImage || data.image || "",
+    twitterImage: normalizedTwitterImage,
 
     status: data.status || "Published",
     scheduledPublishDate: data.scheduledPublishDate || "",
     seoScore: typeof data.seoScore === "number" ? data.seoScore : undefined,
+    readingTimeMinutes: content
+      ? Math.max(2, Math.ceil(content.trim().split(/\s+/).length / 220))
+      : undefined,
   };
 }
 
@@ -361,4 +389,50 @@ export async function getPostsByTag(tagSlug: string): Promise<{ name: string; sl
 
   const filtered = published.filter((p) => (p.tags || []).some((t) => slugifyBlogTerm(t) === tagSlug));
   return { name: matchedName, slug: tagSlug, posts: filtered };
+}
+
+/**
+ * Strips heavy markdown content and secondary fields for lightweight listing payloads.
+ */
+export function toPostSummary(post: BlogPost): BlogPostSummary {
+  const clone: Partial<BlogPost> = { ...post };
+  delete clone.content;
+  delete clone.faqs;
+  delete clone.internalLinks;
+  delete clone.manualRelatedSlugs;
+  delete clone.authorBio;
+  delete clone.ogTitle;
+  delete clone.ogDescription;
+  delete clone.twitterTitle;
+  delete clone.twitterDescription;
+  return clone as BlogPostSummary;
+}
+
+export async function getAllPostSummaries(): Promise<BlogPostSummary[]> {
+  const posts = await getAllPosts();
+  return posts.map(toPostSummary);
+}
+
+export async function getPublishedPostSummaries(limit?: number): Promise<BlogPostSummary[]> {
+  const posts = await getAllPosts();
+  const published = posts
+    .filter((p) => p.status !== "Draft" && p.status !== "Archived")
+    .map(toPostSummary);
+  return typeof limit === "number" ? published.slice(0, limit) : published;
+}
+
+export async function getPostSummariesByCategory(
+  categorySlug: string
+): Promise<{ name: string; slug: string; posts: BlogPostSummary[] } | null> {
+  const result = await getPostsByCategory(categorySlug);
+  if (!result) return null;
+  return { ...result, posts: result.posts.map(toPostSummary) };
+}
+
+export async function getPostSummariesByTag(
+  tagSlug: string
+): Promise<{ name: string; slug: string; posts: BlogPostSummary[] } | null> {
+  const result = await getPostsByTag(tagSlug);
+  if (!result) return null;
+  return { ...result, posts: result.posts.map(toPostSummary) };
 }

@@ -5,7 +5,7 @@ date: '2026-10-10'
 lastUpdatedDate: '2026-10-10'
 category: "Web Development"
 author: "Saravanan"
-image: "/assets/images/blog/african-safari-hero.png"
+image: "/assets/images/blog/african-safari-hero.webp"
 imageAlt: "How to Build a Safari Website That Attracts International Clients"
 imageCaption: "Complete guide for safari operators to attract high-value international travelers online."
 tags:
@@ -54,10 +54,10 @@ faqs:
     answer: "Over 60% of safari travelers research destinations and read reviews on mobile devices. A website with fast-loading photography, intuitive navigation, and 1-tap WhatsApp consultation buttons makes inquiry submission effortless on any device."
 ogTitle: "How to Build a Safari Website That Attracts International Clients | Joy Digital"
 ogDescription: "Learn how African safari tour operators can build a professional website that attracts international clients, builds trust, showcases wildlife packages, and generates direct enquiries."
-ogImage: "/assets/images/blog/african-safari-hero.png"
+ogImage: "/assets/images/blog/african-safari-hero.webp"
 twitterTitle: "How to Build a Safari Website That Attracts International Clients | Joy Digital"
 twitterDescription: "Learn how African safari tour operators can build a professional website that attracts international clients, builds trust, showcases wildlife packages, and generates direct enquiries."
-twitterImage: "/assets/images/blog/african-safari-hero.png"
+twitterImage: "/assets/images/blog/african-safari-hero.webp"
 status: Published
 seoScore: 98
 ---

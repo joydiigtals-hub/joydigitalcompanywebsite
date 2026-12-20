@@ -3,7 +3,7 @@ import HomePageComponent, { HOME_FAQS } from "@/components/sections/HomePageComp
 import type { Metadata } from "next";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildPageGraphSchema, buildFaqPageSchema } from "@/lib/seo/schema";
-import { getAllPosts } from "@/lib/blog";
+import { getPublishedPostSummaries } from "@/lib/blog";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.joydigital.in"),
@@ -63,13 +63,6 @@ export const metadata: Metadata = {
     description: "Fast, SEO-ready websites that bring organic enquiries. Joy Digital offers web development + SEO for businesses in India, USA, UK & UAE. Get a free audit.",
     images: [
       {
-        url: "https://www.joydigital.in/assets/images/hero-banner.png",
-        width: 1024,
-        height: 1024,
-        type: "image/png",
-        alt: "Joy Digital - Web Development & SEO Company",
-      },
-      {
         url: "https://www.joydigital.in/assets/images/hero-banner.webp",
         width: 1200,
         height: 630,
@@ -84,15 +77,12 @@ export const metadata: Metadata = {
     creator: "@joydigital",
     title: "Web Development & SEO Company – Get More Leads | Joy Digital",
     description: "Fast, SEO-ready websites that bring organic enquiries. Joy Digital offers web development + SEO for businesses in India, USA, UK & UAE. Get a free audit.",
-    images: ["https://www.joydigital.in/assets/images/hero-banner.png"],
+    images: ["https://www.joydigital.in/assets/images/hero-banner.webp"],
   },
 };
 
 export default async function HomePage() {
-  const posts = await getAllPosts();
-  const latestPosts = posts
-    .filter((p) => p.status !== "Draft" && p.status !== "Archived")
-    .slice(0, 3);
+  const latestPosts = await getPublishedPostSummaries(3);
 
   const homeGraph = buildPageGraphSchema({
     url: "https://www.joydigital.in",

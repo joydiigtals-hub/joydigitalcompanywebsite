@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { getUtmParameters } from "@/lib/utmTracker";
 import Image from "next/image";
 import { SHOW_REVIEW_BADGES } from "@/config/flags";
@@ -34,6 +34,7 @@ export default function LeadForm({
   simplified = false,
 }: LeadFormProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "joydiigtals@gmail.com";
 
   // Detect current region from pathname
@@ -211,8 +212,14 @@ export default function LeadForm({
         }
       }
 
-      // Show inline success
-      setIsSuccess(true);
+      // Redirect to /thank-you for GA4/conversion tracking
+      const queryParams = new URLSearchParams({
+        name: formData.name.trim(),
+        service: source || "Website Consultation & Quote",
+        mobile: formData.mobile.trim(),
+        email: formData.email.trim(),
+      }).toString();
+      router.push(`/thank-you?${queryParams}`);
     } catch (err) {
       console.error(err);
       alert(`Enquiry delivery failed. Please email us at ${contactEmail} directly.`);

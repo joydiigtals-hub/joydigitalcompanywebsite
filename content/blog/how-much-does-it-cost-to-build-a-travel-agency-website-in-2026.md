@@ -5,7 +5,7 @@ date: '2026-10-10'
 lastUpdatedDate: '2026-10-10'
 category: "Web Development"
 author: "Saravanan"
-image: "/assets/images/blog/travel-website-features-hero.png"
+image: "/assets/images/blog/travel-website-features-hero.webp"
 imageAlt: "How Much Does It Cost to Build a Travel Agency Website in 2026"
 imageCaption: "Comprehensive guide to travel agency website development costs, essential features, and architecture in 2026."
 tags:
@@ -54,10 +54,10 @@ faqs:
     answer: "Modern travelers expect pages to load in under 2 seconds. A slow site increases bounce rates significantly. High-speed frameworks like Next.js ensure sub-second page loads, boosting Google search rankings and customer enquiry conversion rates."
 ogTitle: "How Much Does It Cost to Build a Travel Agency Website in 2026? | Joy Digital"
 ogDescription: "Planning to build a website for your travel agency in 2026? Learn how much a travel website costs, key factors affecting pricing, static vs dynamic setups, and essential features."
-ogImage: "/assets/images/blog/travel-website-features-hero.png"
+ogImage: "/assets/images/blog/travel-website-features-hero.webp"
 twitterTitle: "How Much Does It Cost to Build a Travel Agency Website in 2026? | Joy Digital"
 twitterDescription: "Planning to build a website for your travel agency in 2026? Learn how much a travel website costs, key factors affecting pricing, static vs dynamic setups, and essential features."
-twitterImage: "/assets/images/blog/travel-website-features-hero.png"
+twitterImage: "/assets/images/blog/travel-website-features-hero.webp"
 status: Published
 seoScore: 98
 ---

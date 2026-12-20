@@ -20,13 +20,13 @@ export default function PortfolioSection() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="mb-16 reveal-hidden text-center max-w-3xl mx-auto">
           <span className="text-xs font-bold text-[#C9F600] uppercase tracking-widest block mb-3">
-            Our Portfolio
+            Featured Client Work
           </span>
           <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-6 leading-tight">
-            Recent Global Launch
+            Website + Custom Admin Panel
           </h2>
           <p className="text-[#FFFFFF]/80 text-lg">
-            We build high-performance platforms for forward-thinking brands worldwide.
+            See how we engineered a fast, lead-generating travel portal with a full custom admin dashboard for our client in Chennai.
           </p>
         </div>
 
@@ -53,6 +53,29 @@ export default function PortfolioSection() {
                   <span className="leading-relaxed">{feature}</span>
                 </div>
               ))}
+            </div>
+
+            {/* Admin Panel Spotlight */}
+            <div className="bg-[#260B5E]/90 border border-[#C9F600]/35 rounded-2xl p-5 space-y-3">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#C9F600]">
+                  Built-in Admin Panel — No Developer Needed
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-[#FFFFFF]/90 font-medium">
+                <div className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#C9F600] shrink-0" /> Add or edit tour packages</div>
+                <div className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#C9F600] shrink-0" /> Update itineraries &amp; pricing</div>
+                <div className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#C9F600] shrink-0" /> Edit Google SEO titles yourself</div>
+                <div className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#C9F600] shrink-0" /> Publish blogs &amp; track enquiries</div>
+              </div>
+              <TrackedWaLink
+                href="https://wa.me/919080026133?text=Hi%20Joy%20Digital,%20please%20show%20me%20a%20live%20demo%20of%20the%20admin%20panel."
+                location="admin_panel_demo_cta"
+                className="inline-flex items-center gap-2 text-xs font-bold text-[#C9F600] hover:underline pt-1"
+              >
+                <i className="fa-brands fa-whatsapp text-sm" />
+                <span>Request a Live Admin Panel Walkthrough →</span>
+              </TrackedWaLink>
             </div>
 
             <div className="bg-[#3B1580] border border-[#FFFFFF]/20 rounded-2xl p-6 relative">
@@ -95,7 +118,7 @@ export default function PortfolioSection() {
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#3B1580] hover:bg-[#3B1580]/80 border border-[#FFFFFF]/30 hover:border-[#C9F600] text-[#FFFFFF] hover:text-[#C9F600] text-sm font-bold transition-all group"
               >
                 <i className="fa-brands fa-whatsapp text-[#C9F600] text-lg group-hover:scale-110 transition-transform" />
-                <span>I Want a Website Like This</span>
+                <span>WhatsApp Us</span>
               </TrackedWaLink>
             </div>
           </div>
@@ -105,7 +128,7 @@ export default function PortfolioSection() {
             <div className="w-full rounded-2xl overflow-hidden border border-[#FFFFFF]/20 shadow-2xl relative group bg-[#3B1580]">
               <div className="absolute inset-0 bg-[#7C3AED]/10 opacity-0 group-hover:opacity-100 transition-opacity z-10 pointer-events-none" />
               <Image 
-                src="/assets/images/portfolio/you-and-me-voyage-1.png" 
+                src="/assets/images/portfolio/you-and-me-voyage-1.webp" 
                 alt="You & Me Voyage tour operator website homepage screenshot with itinerary booking" 
                 width={800} 
                 height={450} 
@@ -117,7 +140,7 @@ export default function PortfolioSection() {
             <div className="grid grid-cols-2 gap-6">
               <div className="w-full rounded-2xl overflow-hidden border border-[#FFFFFF]/20 shadow-lg relative group bg-[#3B1580]">
                 <Image 
-                  src="/assets/images/portfolio/you-and-me-voyage-2.png" 
+                  src="/assets/images/portfolio/you-and-me-voyage-2.webp" 
                   alt="You & Me Voyage tour packages list and dynamic safari filter interface" 
                   width={400} 
                   height={300} 
@@ -127,7 +150,7 @@ export default function PortfolioSection() {
               </div>
               <div className="w-full rounded-2xl overflow-hidden border border-[#FFFFFF]/20 shadow-lg relative group bg-[#3B1580]">
                 <Image 
-                  src="/assets/images/portfolio/you-and-me-voyage-3.png" 
+                  src="/assets/images/portfolio/you-and-me-voyage-3.webp" 
                   alt="Detailed day-by-day travel itinerary and WhatsApp booking button screenshot" 
                   width={400} 
                   height={300} 
@@ -137,7 +160,7 @@ export default function PortfolioSection() {
               </div>
               <div className="w-full rounded-2xl overflow-hidden border border-[#FFFFFF]/20 shadow-lg relative group bg-[#3B1580]">
                 <Image 
-                  src="/assets/images/portfolio/you-and-me-voyage-4.png" 
+                  src="/assets/images/portfolio/you-and-me-voyage-4.webp" 
                   alt="Travel blog articles and destination guide archive screenshot" 
                   width={400} 
                   height={300} 
@@ -147,7 +170,7 @@ export default function PortfolioSection() {
               </div>
               <div className="w-full rounded-2xl overflow-hidden border border-[#FFFFFF]/20 shadow-lg relative group bg-[#3B1580]">
                 <Image 
-                  src="/assets/images/portfolio/you-and-me-voyage-5.png" 
+                  src="/assets/images/portfolio/you-and-me-voyage-5.webp" 
                   alt="Interactive contact footer and Google Map integration screenshot" 
                   width={400} 
                   height={300} 

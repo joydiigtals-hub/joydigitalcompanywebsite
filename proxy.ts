@@ -79,7 +79,24 @@ export function proxy(request: NextRequest) {
     );
   }
 
-  // 4. Protect Admin API Routes at Edge Proxy Level
+  // 4. Aggressive Edge / CDN Caching for Public Read-Only Pages
+  const isGetOrHead = request.method === "GET" || request.method === "HEAD";
+  const hasSessionCookie = Boolean(request.cookies.get(SESSION_COOKIE_NAME)?.value);
+  const isPrivateOrDynamicRoute =
+    pathname.startsWith("/api/") ||
+    pathname.startsWith("/admin") ||
+    pathname.startsWith("/thank-you");
+
+  if (isGetOrHead && !isPrivateOrDynamicRoute && !hasSessionCookie) {
+    response.headers.set(
+      "Cache-Control",
+      "public, s-maxage=3600, stale-while-revalidate=86400"
+    );
+  } else if (pathname.startsWith("/api/admin") || pathname.startsWith("/admin")) {
+    response.headers.set("Cache-Control", "no-store, no-cache, must-revalidate");
+  }
+
+  // 5. Protect Admin API Routes at Edge Proxy Level
   const isProtectedAdminApi =
     pathname.startsWith("/api/admin/") &&
     !pathname.startsWith("/api/admin/auth/login");

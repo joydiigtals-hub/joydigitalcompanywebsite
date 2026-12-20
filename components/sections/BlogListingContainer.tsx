@@ -13,8 +13,10 @@ interface BlogPost {
   category: string;
   author: string;
   image?: string;
+  cardImage?: string;
   tags?: string[];
   content?: string;
+  readingTimeMinutes?: number;
 }
 
 interface BlogListingContainerProps {
@@ -64,12 +66,15 @@ export default function BlogListingContainer({ posts }: BlogListingContainerProp
   }, [activeCategory, searchQuery]);
 
   // Estimated reading time calculation helper
-  const getReadingTime = (content?: string, description?: string) => {
-    if (content && content.length > 50) {
-      const words = content.trim().split(/\s+/).length;
+  const getReadingTime = (post: BlogPost) => {
+    if (typeof post.readingTimeMinutes === "number" && post.readingTimeMinutes > 0) {
+      return `${post.readingTimeMinutes} min read`;
+    }
+    if (post.content && post.content.length > 50) {
+      const words = post.content.trim().split(/\s+/).length;
       return `${Math.max(2, Math.ceil(words / 220))} min read`;
     }
-    const words = (description || "").trim().split(/\s+/).length;
+    const words = (post.description || "").trim().split(/\s+/).length;
     return `${Math.max(3, Math.ceil(words / 18))} min read`;
   };
 
@@ -284,7 +289,6 @@ export default function BlogListingContainer({ posts }: BlogListingContainerProp
                         priority
                         sizes="(max-width: 1024px) 100vw, 55vw"
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        unoptimized
                       />
                       <div className="absolute top-4 left-4 flex items-center gap-2 z-10">
                         <span className="bg-[#C9F600] text-[#120526] font-black text-[10px] uppercase tracking-wider px-3.5 py-1 rounded-full shadow-lg">
@@ -309,7 +313,7 @@ export default function BlogListingContainer({ posts }: BlogListingContainerProp
                           </span>
                           <span>•</span>
                           <span className="text-[#C9F600] font-bold">
-                            {getReadingTime(featuredPost.content, featuredPost.description)}
+                            {getReadingTime(featuredPost)}
                           </span>
                           <span>•</span>
                           <ViewCounter slug={featuredPost.slug} increment={false} />
@@ -401,13 +405,12 @@ export default function BlogListingContainer({ posts }: BlogListingContainerProp
                         {/* Thumbnail */}
                         <div className="relative w-full aspect-video bg-[#0A0418] overflow-hidden border-b border-white/10">
                           <Image
-                            src={post.image || getThumbnail(post.category)}
+                            src={post.cardImage || post.image || getThumbnail(post.category)}
                             alt={`${post.title} preview`}
                             fill
                             sizes="(max-width: 768px) 100vw, 33vw"
                             className="object-cover transition-transform duration-500 group-hover:scale-[1.05]"
                             loading="lazy"
-                            unoptimized
                           />
                           <div className="absolute top-4 left-4 z-10">
                             <span className="bg-[#120526]/85 backdrop-blur-md text-[#C9F600] border border-[#C9F600]/30 font-extrabold text-[9px] uppercase tracking-wider px-3 py-1 rounded-md shadow-md">
@@ -428,7 +431,7 @@ export default function BlogListingContainer({ posts }: BlogListingContainerProp
                             </span>
                             <span>•</span>
                             <span className="text-[#C9F600] font-semibold">
-                              {getReadingTime(post.content, post.description)}
+                              {getReadingTime(post)}
                             </span>
                             <span>•</span>
                             <ViewCounter slug={post.slug} increment={false} />
@@ -498,11 +501,18 @@ export default function BlogListingContainer({ posts }: BlogListingContainerProp
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-white/10 text-xs font-bold text-[#D9CCF5]/70 select-none">
                   <div>
                     Showing{" "}
-                    <span className="text-white font-extrabold">{startIndex + 1}</span> to{" "}
                     <span className="text-white font-extrabold">
-                      {Math.min(startIndex + postsPerPage, availablePosts.length)}
+                      {showFeaturedStory ? 1 : startIndex + 1}
                     </span>{" "}
-                    of <span className="text-white font-extrabold">{availablePosts.length}</span> growth articles
+                    to{" "}
+                    <span className="text-white font-extrabold">
+                      {showFeaturedStory
+                        ? Math.min(1 + paginatedGridPosts.length, filteredPosts.length)
+                        : Math.min(startIndex + postsPerPage, availablePosts.length)}
+                    </span>{" "}
+                    of{" "}
+                    <span className="text-white font-extrabold">{filteredPosts.length}</span>{" "}
+                    growth articles
                   </div>
 
                   <div className="flex items-center gap-2">
